@@ -1,6 +1,6 @@
 ## Fixed
 Fixed widgets are locked in a position and size\
-They require `x`, `y`, `width` and a `height` property (all 32 bit integers)
+They require `x`, `y`, `width` and a `height` property (all signed 32 bit integers)
 
 ## Stream
 Streamed widgets's position and size will be calculated from margin and available space. They are also layed out in a column\
