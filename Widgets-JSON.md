@@ -1,8 +1,10 @@
 ## Fixed
-Fixed widgets are locked in a position and size;
+Fixed widgets are locked in a position and size\
+They require `x`, `y`, `width` and a `height` property (all 32 bit integers)
 
 ## Stream
-Streamed widgets's position and size will be calculated from margin and available space. They are also layed out in a column
+Streamed widgets's position and size will be calculated from margin and available space. They are also layed out in a column\
+Requires no default properties
 
 ## Definition
 First you want a `type`property. It defines what widget you are placing. Currently those are valid types:
