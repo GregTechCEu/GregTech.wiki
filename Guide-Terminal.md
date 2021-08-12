@@ -21,6 +21,8 @@ You can use `multiblock or metatileentity` to set the meta tile entity. Has to b
 ### Machine guide app
 You can use `machine, generator or metatileentity` to set the meta tile entity. Has to be a mte id. f.e. `"machine": "gregtech:electric_furnace.lv"`
 
+### Tutorial app
+You can add a `tutorial` property (f.e. `"tutorial": "some_test_tutorial"`). By default it uses the `title` property.
 #
 
 After that you will need `stream` and `fixed`. This is where widgets are added.
