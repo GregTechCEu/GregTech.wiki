@@ -23,7 +23,9 @@ You can use `machine, generator or metatileentity` to set the meta tile entity. 
 
 #
 
-After that you will need `stream` and `fixed`. This where the GUI will be defined
+After that you will need `stream` and `fixed`. This is where widgets are added.
+
+For a guide on how to create widgets go [here](https://github.com/Gregicality/GregTech/wiki/Widgets-JSON)
 
 Full example:
 ```json
