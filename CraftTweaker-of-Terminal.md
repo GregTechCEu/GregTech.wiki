@@ -5,7 +5,7 @@
 3. `isDefaultApp(default)`: Make it as a default app.
 4. `battery(euTier, cost)`: Set battery requirements for all tier.
 5. `battery(appTier, euTier, cost)`: Set battery requirements for the specific tier.
-6. `device(device...)`: Set device requirements for all tier.
+6. `device(deviceName...)`: Set device requirements for all tier. (available by default: `"scanner"`, `"wireless"`, `"camera"`, `"solar_lv"`)
 7. `device(appTier, device...)`: Set device requirements for the specific tier.
 8. `upgrade(upgradeItemStack...)`: Set upgrade requirements for all tier.
 9. `upgrade(appTier, upgradeItemStack...)`: Set upgrade requirements for the specific tier.
