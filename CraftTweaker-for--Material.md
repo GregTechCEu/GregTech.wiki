@@ -293,9 +293,37 @@ You can get Materials by the **MaterialRegistry**.
 
 **Getters:**
 
-_`MaterialRegistry.get(String materialName)`_ return `Material`
+_`MaterialRegistry.get(String materialName)`_ get `Material` by name.
 
-_`MaterialRegistry.getAllMaterials()`_ return `Material`
+_`MaterialRegistry.getAllMaterials()`_ get `Material` List.
+
+_`getChemicalFormula()`_ get default formula.
+
+_`materialRGB`_ get default materialRGB.
+
+_`radioactive`_ get default radioactive.
+
+_`protons`_ get default protons.
+
+_`neutrons`_ get default neutrons.
+
+_`mass`_ get default mass.
+
+_`averageProtons`_ get default averageProtons.
+
+_`averageNeutrons`_ get default averageNeutrons.
+
+_`averageMass`_ get default averageMass.
+
+_`blastTemperature`_ get default blastTemperature.
+
+_`camelCaseName`_ get default camelCaseName.
+
+_`unlocalizedName`_ get default unlocalizedName.
+
+_`localizedName`_ get default localizedName.
+
+_`name`_ get default name.
 
 **Setters:**
 
@@ -313,6 +341,11 @@ import mods.gregtech.material.MaterialRegistry;
 import mods.gregtech.material.Material;
 
 var gold = MaterialRegistry.get("gold");
+var name = gold.name; // "gold"
+var color = gold.materialRGB; // 0xFFE650
+gold.setFormula("AggA"); // set formula
+var formula = gold.getChemicalFormula(); // "AggA"
+gold.addFlag("generate_long_rod", "generate_gear"); // add gold long rod, add gold gear
 ```
 
 
