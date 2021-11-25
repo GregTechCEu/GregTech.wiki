@@ -1,6 +1,6 @@
 ### Firstly, you should know what is the **Material**.
 
-_Material is the basis of CEu. It defines to a substance and its properties. It usually takes the form of an **element** or a **chemical**, but it can also take the form of something weird like the **Ender Eye**.
+Material is the basis of CEu. It defines to a substance and its properties. It usually takes the form of an **element** or a **chemical**, but it can also take the form of something weird like the **Ender Eye**.
 
 ### Secondly, it defines which properties?
 
@@ -70,7 +70,7 @@ Blast Furnace Temperature of this Material. If below 1000K, Primitive Blast Furn
 If a Material with this Property has a Fluid, its temperature will be set to this if it is the default Fluid temperature.
 * temp– Temperature.
 
-**ore**: _`toolStats(@Optional int oreMultiplier, @Optional int byproductMultiplier, @Optional boolean emissive)`_ 
+**ore**: _`ore(@Optional int oreMultiplier, @Optional int byproductMultiplier, @Optional boolean emissive)`_ 
 Add ore blocks of this Material.
 * oreMultiplier – Crushed Ore output amount multiplier during Maceration. Default: 1 (no multiplier).
 * byproductMultiplier – Byproducts output amount multiplier during Maceration. Default: 1 (no multiplier).
@@ -286,6 +286,34 @@ var CEu = Elements.add(999, 999, -1, null, "GTCEu", "CEu", false); // create a n
 var myMaterial = MaterialBuilder("my_material").element("CEu").build(); // register my element.
 ```
 
+***
+
+### Modify existing Materials.  
+You can get Materials by the **MaterialRegistry**.
+
+**Getters:**
+
+_`MaterialRegistry.get(String materialName)`_ return `Material`
+
+_`MaterialRegistry.getAllMaterials()`_ return `Material`
+
+**Setters:**
+
+_`setFormula(String formula, @Optional boolean withFormatting)`_ Set the formula of this Material.
+
+_`addFlags(String... names)`_ Add additional flags to this Material.
+
+_`setMaterialRGB(int materialRGB)`_ Set the color of this Material.
+
+_`setFormula(String formula, @Optional boolean withFormatting)`_ Set the formula of this Material.
+
+```javascript
+#loader gregtech
+import mods.gregtech.material.MaterialRegistry;
+import mods.gregtech.material.Material;
+
+var gold = MaterialRegistry.get("gold");
+```
 
 
 
