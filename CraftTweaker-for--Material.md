@@ -140,13 +140,13 @@ Add a cables and wires of this Material.
 * isSuperCon – isSuperCon.
 
 **fluidPipeProperties**: _`fluidPipeProperties(int maxTemp, int throughput, boolean gasProof)`_ 
-Add a cables and wires of this Matieral.
+Add fluid pipes of this Material.
 * maxTemp – max acceptable temperature.
 * throughput – **//TODO**.
 * gasProof – **//TODO**.
 
 **itemPipeProperties**: _`itemPipeProperties(int priority, float stacksPerSec)`_ 
-Add a cables and wires of this Material.
+Add item pipes of this Material.
 * priority – Items will try to take the path with the lowest priority.
 * stacksPerSec – rate in stacks per sec.
 
