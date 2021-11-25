@@ -71,7 +71,7 @@ If a Material with this Property has a Fluid, its temperature will be set to thi
 * temp– Temperature.
 
 **ore**: _`toolStats(@Optional int oreMultiplier, @Optional int byproductMultiplier, @Optional boolean emissive)`_ 
-Add a GemProperty to this Material.
+Add ore blocks of this Material.
 * oreMultiplier – Crushed Ore output amount multiplier during Maceration. Default: 1 (no multiplier).
 * byproductMultiplier – Byproducts output amount multiplier during Maceration. Default: 1 (no multiplier).
 * emissive – Should ore block use the emissive texture. Default: false.
@@ -79,22 +79,99 @@ Add a GemProperty to this Material.
 Emissive ore as follow:
 ![](https://user-images.githubusercontent.com/18493855/143446969-80de6354-ad12-4170-81f5-071d6c0bb7cd.png)
 
-**toolStats**: _`toolStats(float speed, float damage, int durability, int enchantability)`_ 
-Add a GemProperty to this Material.
-* speed – .
-* damage – .
+**washedIn**: _`washedIn(String materialName, @Optional int washedAmount)`_ 
+
+**washedIn**: _`washedIn(Material material, @Optional int washedAmount)`_ 
+Set washing product of this Material (must has the ore property).
+* material – material.
+* washedAmount – amount.
+
+**separatedInto**: _`separatedInto(String... materialNames)`_ 
+
+**separatedInto**: _`separatedInto(Material... materials)`_ 
+Set separated products of this Material (must has the ore property).
+* materials – separated materials.
+
+**addOreByproducts**: _`addOreByproducts(String... materialNames)`_ 
+
+**addOreByproducts**: _`addOreByproducts(Material... materials)`_ 
+Set ore byproducts of this Material (must has the ore property).
+* materials – separated materials.
+
+**oreSmeltInto**: _`oreSmeltInto(String materialName)`_ 
+
+**oreSmeltInto**: _`oreSmeltInto(Material material)`_ 
+Set smelt product of this Material (must has the ore property).
+* material – material.
+
+**polarizesInto**: _`polarizesInto(String materialName)`_ 
+
+**polarizesInto**: _`polarizesInto(Material material)`_ 
+Set polarizes product of this Material (must has the ore property).
+* material – material.
+
+**arcSmeltInto**: _`arcSmeltInto(String materialName)`_ 
+
+**arcSmeltInto**: _`arcSmeltInto(Material material)`_ 
+Set arcSmelt product of this Material (must has the ore property).
+* material – material.
+
+**macerateInto**: _`macerateInto(String materialName)`_ 
+
+**macerateInto**: _`macerateInto(Material material)`_ 
+Set macerate product of this Material (must has the ore property).
+* material – material.
+
+**ingotSmeltInto**: _`ingotSmeltInto(String materialName)`_ 
+
+**ingotSmeltInto**: _`ingotSmeltInto(Material material)`_ 
+Set ingotSmelt product of this Material (must has the ore property).
+* material – material.
+
+**fluidTemp**: _`fluidTemp(int temp)`_ 
+Set the temperature of the fluid of this Material (must has the fluid property).
+* temp – temperature.
+
+**cableProperties**: _`cableProperties(long voltage, int amperage, int loss, @Optional boolean isSuperCon)`_ 
+Add a cables and wires of this Material.
+* voltage – voltage.
+* amperage – amperage.
+* loss – loss.
+* isSuperCon – isSuperCon.
+
+**fluidPipeProperties**: _`fluidPipeProperties(int maxTemp, int throughput, boolean gasProof)`_ 
+Add a cables and wires of this Matieral.
+* maxTemp – max acceptable temperature.
+* throughput – **//TODO**.
+* gasProof – **//TODO**.
+
+**itemPipeProperties**: _`itemPipeProperties(int priority, float stacksPerSec)`_ 
+Add a cables and wires of this Material.
+* priority – Items will try to take the path with the lowest priority.
+* stacksPerSec – rate in stacks per sec.
+
+**addDefaultEnchant**: _`addDefaultEnchant(IEnchantment enchantment)`_ 
+Add Default Enchant of this Material.
+* enchantment – enchantment.
 
 ```javascript
 import mods.gregtech.material.MaterialBuilder;
 import mods.gregtech.material.Material;
+import mods.gregtech.material.MaterialRegistry;
 
-var myMaterial = MaterialBuilder("my_material")
-    .color(-1)
-    .fluid("gas", false)
-    .plasma()
-    .dust()
-    .ingot()
-    .gem()
+var gold = MaterialRegistry("gold")
+var copper = MaterialRegistry("copper")
+
+var myMaterial = MaterialBuilder("my_material") // name
+    .color(-1) // white
+    .fluid("gas", false) // gas without block
+    .dust() // has dust
+    .ingot() // has ingot
+    .toolStats(10, 3, 256, 21) // tool stats
+    .blastTemp(1000) // EBF temperature
+    .ore() // has ore blocks
+    .addOreByproducts(gold, copper) // add byproducts
+    .cableProperties(0, 2, 0, true) // add cables
     .build();
 ```
 
