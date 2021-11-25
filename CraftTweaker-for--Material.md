@@ -8,7 +8,7 @@ The **material** specifies whether it has a **fluid** state, **plasma** state, *
 
 ### Thirdly, What else does it define?
 
-You can actually define its colors, flag, iconSet, cableProperties, Element, formula, and so on. Don't worry, they are not complicated, will be introduced in detail below.
+You can actually define its colors, flag, iconSet, cableProperties, Element, formula, components and so on. Don't worry, they are not complicated, will be introduced in detail below.
 
 ***
 
@@ -61,7 +61,8 @@ Add a GemProperty to this Material.
 import mods.gregtech.material.MaterialBuilder;
 import mods.gregtech.material.Material;
 
-var myMaterial = MaterialBuilder("my_material").color(-1)
+var myMaterial = MaterialBuilder("my_material")
+    .color(-1)
     .fluid("gas", false)
     .plasma()
     .dust()
@@ -71,7 +72,45 @@ var myMaterial = MaterialBuilder("my_material").color(-1)
 ```
 
 ### IconSet.
-The MaterialIconSet will determine the appearance of the material. For example, the following figure shows the appearance of two ores with different Materialiconsets.
+The **MaterialIconSet** will determine the appearance of the material.
+
+ Available MaterialIconSet are: **"NONE", "METALLIC", "DULL", "MAGNETIC", "QUARTZ", "DIAMOND", "EMERALD", "SHINY", "ROUGH", "FINE", "SAND", "FLINT", "RUBY",  "LAPIS", "FLUID", "GAS", "LIGNITE", "OPAL", "GLASS", "WOOD", "GEM_HORIZONTAL", "GEM_VERTICAL", "PAPER", "NETHERSTAR", "BRIGHT"**.
+
+For example, the following figure shows the appearance of two ores with different Materialiconsets.
+![](https://user-images.githubusercontent.com/18493855/143435701-058dcfea-ea35-4976-a7ba-7901fa791e36.png)
+
+**iconSet**: _`iconSet(String iconSet)`_ 
+Set the MaterialIconSet of this Material. Defaults vary depending on if the Material has a: 
+
+* `GemProperty`, it will default to **"GEM_VERTICAL"**
+* `IngotProperty` or `DustProperty`, it will default to **"DULL"**
+* `FluidProperty`, it will default to either **"FLUID"** or **"GAS"**, depending on the FluidType
+* `PlasmaProperty`, it will default to **"FLUID"**
+
+Default will be determined by first-found Property in this order, unless specified.
+
+```javascript
+import mods.gregtech.material.MaterialBuilder;
+import mods.gregtech.material.Material;
+
+var myMaterial = MaterialBuilder("my_material").iconSet("QUARTZ").build();
+```
+
+### Component.
+The **Component** refer to compositions of the material. 
+For example, the compositions of the **Sugar** are `2*Carbon`, `5*Water`, and `25*Oxygen`. That would affect its chemical formula:
+![](https://user-images.githubusercontent.com/18493855/143438573-cd2e9078-744d-4861-a00c-1e9fc5ccd32a.png)
+
+
+
+
+
+
+
+
+
+
+
 
 
 
