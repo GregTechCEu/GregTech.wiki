@@ -162,8 +162,25 @@ import mods.gregtech.material.Material;
 var myMaterial = MaterialBuilder("my_material").flags("generate_rod", "generate_foil").build();
 ```
 
+### Element.
+The **Element** useto specify a material as an elemental and affects its chemical fomular. CEu basically has the periodic table, so you probably won't need it. 
 
+Existing elements: **That's too much!!!!!!** ~TODO~
 
+**element**: _`element(String elementName)`_ 
+Set the element of this Material.
+* names - names of specific MaterialFlags.
+
+```javascript
+import mods.gregtech.material.MaterialBuilder;
+import mods.gregtech.material.Material;
+import mods.gregtech.material.Elements;
+
+var CEu = Elements.add(999, 999, -1, null, "GTCEu", "CEu", false); // create a new element.
+//Elements.add(long protons, long neutrons, long halfLifeSeconds, String decayTo, String name, String symbol, boolean isIsotope)
+
+var myMaterial = MaterialBuilder("my_material").element("CEu").build(); // register my element.
+```
 
 
 
