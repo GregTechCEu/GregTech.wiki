@@ -57,6 +57,33 @@ Add a GemProperty to this Material.
 * harvestLevel – The Harvest Level of this block for Mining. If this Material also has a ToolProperty, this value will also be used to determine the tool's Mining level. If this Material already had a Harvest Level defined, it will be overridden.
 * burnTime – The Burn Time (in ticks) of this Material as a Furnace Fuel. If this Material already had a Burn Time defined, it will be overridden.
 
+**toolStats**: _`toolStats(float speed, float damage, int durability, int enchantability)`_ 
+Set the stat for tools which are made from this Material.
+* speed – Speed.
+* damage – Attack damage.
+* durability – Durability of tools.
+* enchantability – Enchantability of tools.
+
+**blastTemp**: _`blastTemp(int temp)`_ 
+Blast Furnace Temperature of this Material. If below 1000K, Primitive Blast Furnace recipes will be also added. If above 1750K, a Hot Ingot and its Vacuum Freezer recipe will be also added.
+
+If a Material with this Property has a Fluid, its temperature will be set to this if it is the default Fluid temperature.
+* temp– Temperature.
+
+**ore**: _`toolStats(@Optional int oreMultiplier, @Optional int byproductMultiplier, @Optional boolean emissive)`_ 
+Add a GemProperty to this Material.
+* oreMultiplier – Crushed Ore output amount multiplier during Maceration. Default: 1 (no multiplier).
+* byproductMultiplier – Byproducts output amount multiplier during Maceration. Default: 1 (no multiplier).
+* emissive – Should ore block use the emissive texture. Default: false.
+
+Emissive ore as follow:
+![](https://user-images.githubusercontent.com/18493855/143446969-80de6354-ad12-4170-81f5-071d6c0bb7cd.png)
+
+**toolStats**: _`toolStats(float speed, float damage, int durability, int enchantability)`_ 
+Add a GemProperty to this Material.
+* speed – .
+* damage – .
+
 ```javascript
 import mods.gregtech.material.MaterialBuilder;
 import mods.gregtech.material.Material;
@@ -181,6 +208,15 @@ var CEu = Elements.add(999, 999, -1, null, "GTCEu", "CEu", false); // create a n
 
 var myMaterial = MaterialBuilder("my_material").element("CEu").build(); // register my element.
 ```
+
+
+
+
+
+
+
+
+
 
 
 
