@@ -24,7 +24,7 @@ import mods.gregtech.material.Material;
 var myMaterial = MaterialBuilder("my_material").build();
 ```
 
-### Properties.  
+### Material Properties.  
 
 **color**: _`color(int color)`_
 Set the Color of this Material. Defaults to 0xFFFFFF unless `colorAverage()`.
@@ -71,10 +71,10 @@ var myMaterial = MaterialBuilder("my_material")
     .build();
 ```
 
-### IconSet.
+### MaterialIconSet.
 The **MaterialIconSet** will determine the appearance of the material.
 
- Available MaterialIconSet are: **"NONE", "METALLIC", "DULL", "MAGNETIC", "QUARTZ", "DIAMOND", "EMERALD", "SHINY", "ROUGH", "FINE", "SAND", "FLINT", "RUBY",  "LAPIS", "FLUID", "GAS", "LIGNITE", "OPAL", "GLASS", "WOOD", "GEM_HORIZONTAL", "GEM_VERTICAL", "PAPER", "NETHERSTAR", "BRIGHT"**.
+Available MaterialIconSet are: **"NONE", "METALLIC", "DULL", "MAGNETIC", "QUARTZ", "DIAMOND", "EMERALD", "SHINY", "ROUGH", "FINE", "SAND", "FLINT", "RUBY",  "LAPIS", "FLUID", "GAS", "LIGNITE", "OPAL", "GLASS", "WOOD", "GEM_HORIZONTAL", "GEM_VERTICAL", "PAPER", "NETHERSTAR", "BRIGHT"**.
 
 For example, the following figure shows the appearance of two ores with different Materialiconsets.
 ![](https://user-images.githubusercontent.com/18493855/143435701-058dcfea-ea35-4976-a7ba-7901fa791e36.png)
@@ -97,18 +97,70 @@ var myMaterial = MaterialBuilder("my_material").iconSet("QUARTZ").build();
 ```
 
 ### Component.
-The **Component** refer to compositions of the material. 
+The **Component** refers to compositions of the material. 
 For example, the compositions of the **Sugar** are `2*Carbon`, `5*Water`, and `25*Oxygen`. That would affect its chemical formula:
 ![](https://user-images.githubusercontent.com/18493855/143438573-cd2e9078-744d-4861-a00c-1e9fc5ccd32a.png)
 
+**components**: _`components(MaterialStack[] components)`_ 
+Set the compositions of the material.
+* components - compositions.
 
+```javascript
+import mods.gregtech.material.MaterialBuilder;
+import mods.gregtech.material.Material;
+import mods.gregtech.material.MaterialStack;
+import mods.gregtech.material.MaterialRegistry;
 
+var carbonMaterial = MaterialRegistry.get("carbon");
+var oxygenMaterial = MaterialRegistry.get("oxygen");
 
+val compositions as MaterialStack[] = [
+        carbonMaterial * 2,
+        oxygenMaterial * 3,
+    ];
 
+var myMaterial = MaterialBuilder("my_material").components(compositions).build();
+```
 
+### MaterialFlag.
+The **MaterialFlag** refers to some additional features it has.
+Available MaterialFlag are: 
+* `"no_unification"`: Add to material to disable it's unification fully todo implement.
+* `"decomposition_requires_hydrogen"`: Decomposition recipe requires hydrogen as additional input. Amount is equal to input amount.
+* `"decomposition_by_electrolyzing"`: Enables electrolyzer decomposition recipe generation.
+* `"decomposition_by_centrifuging"`: Enables centrifuge decomposition recipe generatio.
+* `"disable_decomposition"`: Disables decomposition recipe generation for this material and all materials that has it as component.
+* `"explosive"`: Add to material if it is some kind of explosive.
+* `"flammable"`: Add to material if it is some kind of flammable.
 
+_Generate a plate for this material If it's dust material, dust compressor recipe into plate will be generated If it's metal material, bending machine recipes will be generated If block is found, cutting machine recipe will be also generated_:
+`"generate_plate"`, `"generate_rod"`, `"generate_frame"`, `"generate_gear"`, `"generate_long_rod"`
 
+_This will prevent material from creating Shapeless recipes for dust to block and vice versa Also preventing extruding and alloy smelting recipes via SHAPE_EXTRUDING/MOLD_BLOCK_:
+`"exclude_block_crafting_recipes"`, `"exclude_plate_compressor_recipe"`
 
+_This will prevent material from creating Shapeless recipes for dust to block and vice versa_:
+`"exclude_block_crafting_by_hand_recipes"`, `"mortar_grindable"`
+
+_Add to material if it cannot be worked by any other means, than smashing or smelting. This is used for coated Materials._:
+`"no_working"`, `"no_smashing"`, `"no_smelting"`, 
+
+_Add this to your Material if you want to have its Ore Calcite heated in a Blast Furnace for more output. Already listed are: Iron, Pyrite, PigIron, WroughtIron._:
+`"blast_furnace_calcite_double"`, `"blast_furnace_calcite_triple"`, `"generate_foil"`, `"generate_bolt_screw"`, `"generate_ring"`, `"generate_spring"`, `"generate_spring_small"`, `"generate_small_gear"`, `"generate_fine_wire"`, `"generate_rotor"`, `"generate_dense"`, `"generate_round"`
+
+_If this material can be crystallized._:
+`"crystallizable"`, `"generate_lens"`, `"high_sifter_output"`
+
+**flags**: _`flags(String... names)`_ 
+Add MaterialFlags to this Material.
+* names - names of specific MaterialFlags.
+
+```javascript
+import mods.gregtech.material.MaterialBuilder;
+import mods.gregtech.material.Material;
+
+var myMaterial = MaterialBuilder("my_material").flags("generate_rod", "generate_foil").build();
+```
 
 
 
