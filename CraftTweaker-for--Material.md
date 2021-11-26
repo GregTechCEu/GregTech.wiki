@@ -267,13 +267,13 @@ var myMaterial = MaterialBuilder("my_material").flags("generate_rod", "generate_
 ```
 
 ### Element.
-The **Element** useto specify a material as an elemental and affects its chemical fomular. CEu basically has the periodic table, so you probably won't need it. 
+The **Element** use to specify a material as an elemental and affects its chemical fomular. CEu basically has the periodic table, so you probably won't need it. 
 
 Existing elements: **That's too much!!!!!!** ~TODO~
 
 **element**: _`element(String elementName)`_ 
 Set the element of this Material.
-* names - names of specific MaterialFlags.
+* elementName - names of the element.
 
 ```javascript
 import mods.gregtech.material.MaterialBuilder;
