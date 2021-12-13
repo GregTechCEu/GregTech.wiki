@@ -43,17 +43,17 @@ Add a PlasmaProperty to this Material.
 * hasBlock – If true, create a Fluid Block for this Material.
 
 **dust**: _`dust(@Optional int harvestLevel, @Optional int burnTime)`_ 
-Add a DustProperty to this Material.
+Add a DustProperty to this Material. **Is automatically applied by Ingot and Gem Properties.**
 * harvestLevel – The Harvest Level of this block for Mining. If this Material also has a ToolProperty, this value will also be used to determine the tool's Mining Level.
 * burnTime – The Burn Time (in ticks) of this Material as a Furnace Fuel.
 
 **ingot**: _`ingot(@Optional int harvestLevel, @Optional int burnTime)`_ 
-Add an IngotProperty to this Material.
+Add an IngotProperty to this Material. **This is INCOMPATIBLE with GemProperty.**
 * harvestLevel – The Harvest Level of this block for Mining. If this Material also has a ToolProperty, this value will also be used to determine the tool's Mining level. If this Material already had a Harvest Level defined, it will be overridden.
 * burnTime – The Burn Time (in ticks) of this Material as a Furnace Fuel. If this Material already had a Burn Time defined, it will be overridden.
 
 **gem**: _`gem(@Optional int harvestLevel, @Optional int burnTime)`_ 
-Add a GemProperty to this Material.
+Add a GemProperty to this Material. **This is INCOMPATIBLE with IngotProperty.**
 * harvestLevel – The Harvest Level of this block for Mining. If this Material also has a ToolProperty, this value will also be used to determine the tool's Mining level. If this Material already had a Harvest Level defined, it will be overridden.
 * burnTime – The Burn Time (in ticks) of this Material as a Furnace Fuel. If this Material already had a Burn Time defined, it will be overridden.
 
