@@ -1,178 +1,267 @@
-### Firstly, you should know what is the **Material**.
+### Firstly, you should know what a **Material** actually is.
 
-Material is the basis of CEu. It defines to a substance and its properties. It usually takes the form of an **element** or a **chemical**, but it can also take the form of something weird like the **Ender Eye**.
+Material is the basis of CEu. It defines a substance and its properties. It usually takes the form of an **element** (i.e. Oxygen) or a **compound** (i.e. Water), but it can also take the form of something weird like the **Eye of Ender**.# ## ### # 
 
-### Secondly, it defines which properties?
+### Which Properties are defined?
 
-The **material** specifies whether it has a **fluid** state, **plasma** state, **dust** state, etc. When it has a specific state, the CEu will register the corresponding item or fluid automatically.
+The **Material** specifies whether it has a **Fluid** property, **plasma** property, **dust** property, **gem** property or **ingot** property. When it has a specific property, GTCEu will register the corresponding item or fluid automatically. Some properties will require others, like **Ingot** requiring **Dust**.
 
-### Thirdly, What else does it define?
+### What else does it define?
 
-You can actually define its colors, flag, iconSet, cableProperties, Element, formula, components and so on. Don't worry, they are not complicated, will be introduced in detail below.
+You can additionally define **Colors**, **Flags** (indicators for specific attributes), **MaterialIconSet** (textures), **CableProperties**, **Element**, **Formula** (tooltips), **Components** and more. Don't worry, they are not complicated, will be introduced in detail below.
 
 ***
 
-### Create a new material.  
-You can help create a Material by the **MaterialBuilder**.
+## Retrieving Existing Materials
+There are two good ways to do this: the simple way and the not simple way.
 
-_`MaterialBuilder(String materialName)`_
+### The Simple Way
+This method requires the Material to first exist. This method goes off of the material's **Unlocalized Name**, which is the name used before it is translated in a lang file. You can use the trusty `/gt util hand` command to retrieve this, which is listed after the word "Material" in the chat. It works almost exactly like `/ct hand`, but does extra things specifically for GregTech items.
 
 ```javascript
-import mods.gregtech.material.MaterialBuilder;
+// import the Material class to use Materials
 import mods.gregtech.material.Material;
 
-var myMaterial = MaterialBuilder("my_material").build();
+
+// assigns the variable my_material to a Material called Steel.
+var my_material = <material:steel>;
 ```
 
-### Material Properties.  
-
-**color**: _`color(int color)`_
-Set the Color of this Material. Defaults to 0xFFFFFF unless `colorAverage()`.
-
-**colorAverage**: _`colorAverage(int color)`_
-Color will be a weighted average of the components of the Material.
-
-**Fluid**: _`fluid(@Optional String type, @Optional boolean hasBlock)`_
-Add a FluidProperty to this Material.
-* type – The Material.FluidType of this Material, either "fluid" or "gas".
-* hasBlock – If true, create a Fluid Block for this Material.
-
-**plasma**: _`plasma()`_ 
-Add a PlasmaProperty to this Material.
-* type – The Material.FluidType of this Material, either "fluid" or "gas".
-* hasBlock – If true, create a Fluid Block for this Material.
-
-**dust**: _`dust(@Optional int harvestLevel, @Optional int burnTime)`_ 
-Add a DustProperty to this Material. **Is automatically applied by Ingot and Gem Properties.**
-* harvestLevel – The Harvest Level of this block for Mining. If this Material also has a ToolProperty, this value will also be used to determine the tool's Mining Level.
-* burnTime – The Burn Time (in ticks) of this Material as a Furnace Fuel.
-
-**ingot**: _`ingot(@Optional int harvestLevel, @Optional int burnTime)`_ 
-Add an IngotProperty to this Material. **This is INCOMPATIBLE with GemProperty.**
-* harvestLevel – The Harvest Level of this block for Mining. If this Material also has a ToolProperty, this value will also be used to determine the tool's Mining level. If this Material already had a Harvest Level defined, it will be overridden.
-* burnTime – The Burn Time (in ticks) of this Material as a Furnace Fuel. If this Material already had a Burn Time defined, it will be overridden.
-
-**gem**: _`gem(@Optional int harvestLevel, @Optional int burnTime)`_ 
-Add a GemProperty to this Material. **This is INCOMPATIBLE with IngotProperty.**
-* harvestLevel – The Harvest Level of this block for Mining. If this Material also has a ToolProperty, this value will also be used to determine the tool's Mining level. If this Material already had a Harvest Level defined, it will be overridden.
-* burnTime – The Burn Time (in ticks) of this Material as a Furnace Fuel. If this Material already had a Burn Time defined, it will be overridden.
-
-**toolStats**: _`toolStats(float speed, float damage, int durability, int enchantability)`_ 
-Set the stat for tools which are made from this Material.
-* speed – Speed.
-* damage – Attack damage.
-* durability – Durability of tools.
-* enchantability – Enchantability of tools.
-
-**blastTemp**: _`blastTemp(int temp)`_ 
-Blast Furnace Temperature of this Material. If below 1000K, Primitive Blast Furnace recipes will be also added. If above 1750K, a Hot Ingot and its Vacuum Freezer recipe will be also added.
-
-If a Material with this Property has a Fluid, its temperature will be set to this if it is the default Fluid temperature.
-* temp– Temperature.
-
-**ore**: _`ore(@Optional int oreMultiplier, @Optional int byproductMultiplier, @Optional boolean emissive)`_ 
-Add ore blocks of this Material.
-* oreMultiplier – Crushed Ore output amount multiplier during Maceration. Default: 1 (no multiplier).
-* byproductMultiplier – Byproducts output amount multiplier during Maceration. Default: 1 (no multiplier).
-* emissive – Should ore block use the emissive texture. Default: false.
-
-Emissive ore as follow:
-![](https://user-images.githubusercontent.com/18493855/143446969-80de6354-ad12-4170-81f5-071d6c0bb7cd.png)
-
-**washedIn**: _`washedIn(String materialName, @Optional int washedAmount)`_ 
-
-**washedIn**: _`washedIn(Material material, @Optional int washedAmount)`_ 
-Set washing product of this Material (must has the ore property).
-* material – material.
-* washedAmount – amount.
-
-**separatedInto**: _`separatedInto(String... materialNames)`_ 
-
-**separatedInto**: _`separatedInto(Material... materials)`_ 
-Set separated products of this Material (must has the ore property).
-* materials – separated materials.
-
-**addOreByproducts**: _`addOreByproducts(String... materialNames)`_ 
-
-**addOreByproducts**: _`addOreByproducts(Material... materials)`_ 
-Set ore byproducts of this Material (must has the ore property).
-* materials – separated materials.
-
-**oreSmeltInto**: _`oreSmeltInto(String materialName)`_ 
-
-**oreSmeltInto**: _`oreSmeltInto(Material material)`_ 
-Set smelt product of this Material (must has the ore property).
-* material – material.
-
-**polarizesInto**: _`polarizesInto(String materialName)`_ 
-
-**polarizesInto**: _`polarizesInto(Material material)`_ 
-Set polarizes product of this Material (must has the ore property).
-* material – material.
-
-**arcSmeltInto**: _`arcSmeltInto(String materialName)`_ 
-
-**arcSmeltInto**: _`arcSmeltInto(Material material)`_ 
-Set arcSmelt product of this Material (must has the ore property).
-* material – material.
-
-**macerateInto**: _`macerateInto(String materialName)`_ 
-
-**macerateInto**: _`macerateInto(Material material)`_ 
-Set macerate product of this Material (must has the ore property).
-* material – material.
-
-**ingotSmeltInto**: _`ingotSmeltInto(String materialName)`_ 
-
-**ingotSmeltInto**: _`ingotSmeltInto(Material material)`_ 
-Set ingotSmelt product of this Material (must has the ore property).
-* material – material.
-
-**fluidTemp**: _`fluidTemp(int temp)`_ 
-Set the temperature of the fluid of this Material (must has the fluid property).
-* temp – temperature.
-
-**cableProperties**: _`cableProperties(long voltage, int amperage, int loss, @Optional boolean isSuperCon)`_ 
-Add a cables and wires of this Material.
-* voltage – voltage.
-* amperage – amperage.
-* loss – loss.
-* isSuperCon – isSuperCon.
-
-**fluidPipeProperties**: _`fluidPipeProperties(int maxTemp, int throughput, boolean gasProof)`_ 
-Add fluid pipes of this Material.
-* maxTemp – max acceptable temperature.
-* throughput – **//TODO**.
-* gasProof – **//TODO**.
-
-**itemPipeProperties**: _`itemPipeProperties(int priority, float stacksPerSec)`_ 
-Add item pipes of this Material.
-* priority – Items will try to take the path with the lowest priority.
-* stacksPerSec – rate in stacks per sec.
-
-**addDefaultEnchant**: _`addDefaultEnchant(IEnchantment enchantment)`_ 
-Add Default Enchant of this Material.
-* enchantment – enchantment.
+### The Not Simple Way
+This method also works exactly the same as before, but the former is much easier and more convenient. It is **strongly** recommended to use the **Simple Way**.
 
 ```javascript
-import mods.gregtech.material.MaterialBuilder;
+// import the Material class to use Materials
 import mods.gregtech.material.Material;
+
+// import the MaterialRegistry class to retrieve Materials
 import mods.gregtech.material.MaterialRegistry;
 
-var gold = MaterialRegistry("gold")
-var copper = MaterialRegistry("copper")
 
-var myMaterial = MaterialBuilder("my_material") // name
-    .color(-1) // white
+// assigns the variable my_material to a Material called Steel.
+var my_material = MaterialRegistry("steel");
+```
+
+
+***
+
+# Creating a New Material
+Firstly, materials cannot be made in any normal CraftTweaker script. They need a specific loader, `gregtech`. This must be on the __very__ first line of the file. This is required in order for Material generation to work. Note that other conventional scripts, like adding crafting table recipes, will not work in a script with this loader.
+
+```javascript
+#loader gregtech
+```
+
+Materials are created using a system called `MaterialBuilder`. If you've used GregTech CE and CEu's system for adding machine recipes, this will feel very similar.
+
+```javascript
+#loader gregtech
+
+// import the MaterialBuilder and Material classes for making new materials
+import mods.gregtech.material.MaterialBuilder;
+import mods.gregtech.material.Material;
+
+/* 
+ * This does not do much on its own. 
+ * It assigns a variable to a new MaterialBuilder, with a material id of 32000, and a material name of "my_material".
+ */ 
+var my_material_builder = MaterialBuilder(32000, "my_material");
+```
+
+```javascript
+#loader gregtech
+
+// import the MaterialBuilder and Material classes for making new materials
+import mods.gregtech.material.MaterialBuilder;
+import mods.gregtech.material.Material;
+
+/* 
+ * This will not work quite yet. Read on to learn what else this needs!
+ * It would assign a variable to a new Material, with a material id of 32001, and a material name of "my_real_material".
+ * 
+ * Use .build() to finish building a material. This is what actually creates it.
+ */ 
+var my_material = MaterialBuilder(32001, "my_real_material").build();
+```
+
+## Adding Material Properties.
+
+This is where materials really start to take shape. All of the following methods are called on a `MaterialBuilder()`. Scroll down to the first example to see how to do this. Each method can be chained together, one after the other, until the desired material is all specified. It is then built and the end and returns a finished Material.
+
+
+**fluid**: _`fluid(@Optional String type, @Optional boolean hasBlock)`_
+
+Adds a `FluidProperty` to this Material, which generates a fluid.
+The following two parameters are optional. If you want to modify a later optional parameter, you must specify a value for every preceding one. Note that you do not need to specify anything when using `fluid()`.
+* `@Optional type` – The Material.FluidType of this Material, either `"fluid"` or `"gas"`.
+* `@Optional hasBlock` – If `true`, create a Fluid Block for this Material, which can be placed in the world.
+
+
+**plasma**: _`plasma()`_ 
+
+Adds a `PlasmaProperty` to this Material, which generates a plasma. 
+It does not require a `FluidProperty`, but can be used in conjunction with it.
+
+
+**dust**: _`dust(@Optional int harvestLevel, @Optional int burnTime)`_ 
+
+Adds a `DustProperty` to this Material, which generates a Dust, Small Dust, and Tiny Dust. 
+**Is automatically applied by `IngotProperty` and `GemProperty`**.
+* `@Optional harvestLevel` – The Harvest Level of the Material's block when mining it. If the Material also has a `ToolProperty`, this value will also be used to determine the tool's Mining Level.
+* `@Optional burnTime` – The Burn Time (in ticks) of this Material as a Furnace Fuel. If not specified, the material **cannot** be used as a furnace fuel.
+
+
+**ingot**: _`ingot(@Optional int harvestLevel, @Optional int burnTime)`_ 
+
+Adds an `IngotProperty` to this Material, which generates an Ingot. It automatically adds a `DustProperty`. **This is INCOMPATIBLE with `GemProperty`.**
+* `@Optional harvestLevel` – The Harvest Level of the Material's block when mining it. If the Material also has a `ToolProperty`, this value will also be used to determine the tool's Mining Level. If this Material already had a Harvest Level defined, it will be overridden.
+* `@Optional burnTime` – The Burn Time (in ticks) of this Material as a Furnace Fuel. If not specified, the material **cannot** be used as a furnace fuel. If this Material already had a Burn Time defined, it will be overridden.
+
+
+**gem**: _`gem(@Optional int harvestLevel, @Optional int burnTime)`_ 
+
+Adds a `GemProperty` to this Material, which generates all types of GregTech Gems. It automatically adds a `DustProperty`. **This is INCOMPATIBLE with `IngotProperty`.**
+* `@Optional harvestLevel` – The Harvest Level of the Material's block when mining it. If the Material also has a `ToolProperty`, this value will also be used to determine the tool's Mining Level. If this Material already had a Harvest Level defined, it will be overridden.
+* `@Optional burnTime` – The Burn Time (in ticks) of this Material as a Furnace Fuel. If not specified, the material **cannot** be used as a furnace fuel. If this Material already had a Burn Time defined, it will be overridden.
+
+
+**color**: _`color(int color)`_
+
+Set the Color of this Material. Defaults to 0xFFFFFF unless `colorAverage()` is used. Colors can be supplied in either of the following formats: the integer value, such as `16777215` or as `0xFFFFFF`. This is RGB, with no alpha channel.
+* `color` – The RGB color to use for the Material.
+
+
+**colorAverage**: _`colorAverage()`_
+
+The Material's Color will be a weighted average of all of the Components' colors in the Material.
+
+
+**toolStats**: _`toolStats(float speed, float damage, int durability, int enchantability)`_ 
+
+Set the stats for tools which are made from this Material.
+* `speed` – Mining Speed of the tools.
+* `damage` – Attack Damage dealt by the tools.
+* `durability` – Durability of the tools.
+* `enchantability` – Enchantability of the tools.
+
+
+**blastTemp**: _`blastTemp(int temp, @Optional String gasTier, @Optional int eutOverride, @Optional int durationOverride)`_ 
+
+Sets the Blast Furnace Temperature of this Material. If below 1000 Kelvin, Primitive Blast Furnace recipes will be also added. If above 1750 Kelvin, a Hot Ingot and its appropriate Vacuum Freezer recipe will be also added. If a Material with this Property has a Fluid, its temperature will be set to this if it is currently using the default Fluid temperature.
+
+* `temp` – Blast Furnace Temperature in Kelvin required to heat up the material. Just like in real life, this value **cannot** be less than `0`.
+* `@Optional gasTier` - The tier of gas used to smelt in the Electric Blast Furnace. Available options are: `"LOW"`, `"MID"`, `"HIGH"`, `"HIGHER"`, `"HIGHEST`.
+* `@Optional eutOverride` - Sets the EU/t of autogenerated Electric Blast Furnace recipes to the specified value. 
+* `@Optional durationOverride` - Sets the base duration in ticks of autogenerated Electric Blast Furnace recipes to the specified value.
+
+
+**ore**: _`ore(@Optional int oreMultiplier, @Optional int byproductMultiplier, @Optional boolean emissive)`_ 
+
+Adds Ore Blocks, Crushed, Crushed Purified, Crushed Centrifuged, Impure Dust, and Purified Dust for this Material.
+* `@Optional oreMultiplier` – Crushed Ore output amount multiplier for Ore -> Crushed Ore Maceration. Default: 1 (no multiplier).
+* `@Optional byproductMultiplier` – Byproduct output amount multiplier for Crushed Ore processing of any kind. Default: 1 (no multiplier).
+* `@Optional emissive` – Should ore block use emissive texturing (see below image). Default: false.
+
+![](https://user-images.githubusercontent.com/18493855/143446969-80de6354-ad12-4170-81f5-071d6c0bb7cd.png)
+
+
+**washedIn**: _`washedIn(Material material, @Optional int washedAmount)`_ 
+
+Sets what the material's crushed ore is washed in using the Chemical Bath. Requires `OreProperty` to be set.
+* `material` – The Material in which this material is to be washed. The parameter's Material requires `FluidProperty` to be set.
+* `@Optional washedAmount` – The amount of fluid the crushed ore will be washed in. Default: 100mB.
+
+
+**separatedInto**: _`separatedInto(Material... materials)`_ 
+
+Sets the products of processing this Material's Purified Dust in an Electromagnetic Separator. Requires `OreProperty` to be set.
+* `materials` – An array of materials which is output in the magnetic separator. This already includes the Material itself automatically.
+
+
+**addOreByproducts**: _`addOreByproducts(Material... materials)`_ 
+
+Sets the Ore Byproducts of this Material. Requires `OreProperty` to be set.
+* `materials` – An array of materials which are used for various ore processing byproduct outputs.
+
+
+**oreSmeltInto**: _`oreSmeltInto(Material material)`_ 
+
+Sets the Direct Smelting product in a vanilla furnace of this Material's ore related forms. Requires `OreProperty` to be set.
+* `material` – The material to output in the furnace. Can have `IngotProperty`, `GemProperty`, or `DustProperty`.
+
+
+**polarizesInto**: _`polarizesInto(Material material)`_ 
+
+Sets the Polarizer product of this Material. Requires `IngotProperty` to be set.
+* `material` – The material to output when polarized.
+
+
+**arcSmeltInto**: _`arcSmeltInto(Material material)`_ 
+
+Sets the Arc Furnace product of this Material. Requires `IngotProperty` to be set.
+* `material` – The material to output when arc furnaced. By default, the material will output itself.
+
+
+**macerateInto**: _`macerateInto(Material material)`_ 
+
+Sets the Macerator product of this Material. Requires `IngotProperty` to be set.
+* `material` – The material to output when macerated. By default, the material will output itself.
+
+
+**fluidTemp**: _`fluidTemp(int temp)`_
+
+Sets the temperature of the fluid of this Material. Requires `FluidProperty` to be set.
+* `temp` – The temperature in Kelvin to set. Like in real life, this value **cannot** be less than `0`.
+
+
+**cableProperties**: _`cableProperties(long voltage, int amperage, int loss, @Optional boolean isSuperCon)`_
+
+Adds cables and wires of this Material. Requires `IngotProperty` to be set.
+* `voltage` – The voltage amount a 1x wire/cable can transfer.
+* `amperage` – The amperage amount a 1x wire/cable can handle.
+* `loss` – The loss per block a 1x **wire** will have. Cables have this value divided by 2, but will never be lossless unless set to `0`.
+* `@Optional isSuperCon` – Whether this is a superconductor. This will prevent cables from generating, and have a loss of `0`.
+
+
+**fluidPipeProperties**: _`fluidPipeProperties(int maxTemp, int throughput, boolean gasProof)`_ 
+
+Adds Fluid Pipes of this Material. Requires `IngotProperty` to be set.
+* `maxTemp` – Sets the maximum allowed fluid temperature in the pipe. Pipes burn/vanish when fluid is too hot.
+* `throughput` – Sets the maximum flowrate through the pipes. This value multiplied by `20` is the maximum rate for the Tiny Pipe. Each subsequent pipe is further multiplied by `2` over the previous.
+* `gasProof` – If `true`, the pipe is able to transfer fluids with the Gas state. Else, they will vaporize.
+
+
+**itemPipeProperties**: _`itemPipeProperties(int priority, float stacksPerSec)`_ 
+
+Adds item pipes of this Material. Requires `IngotProperty` to be set.
+* `priority` – Sets the priority for the pipe. Items will take the path with the lowest priority. This value is used for the Normal Pipe. The Small Pipe has this value multiplied by `1.5`, and the Large Pipe has this value multiplied by `0.75`.
+* `stacksPerSec` – Sets the maximum transfer rate in stacks of 64 items per second. This value is used for the Normal Pipe. Small Pipes have this value multiplied by `0.5`. Large Pipes have this value multiplied by `2`.
+
+
+**addDefaultEnchant**: _`addDefaultEnchant(IEnchantment enchantment)`_ 
+
+Adds a Default Enchantment to this Material. Requires `ToolProperty` to be set.
+* enchantment – The enchantment to set. Uses CraftTweaker's [IEnchantment](https://docs.blamejared.com/1.12/en/Vanilla/Enchantments/IEnchantment).
+
+### **Example Thus Far**
+This is example of a material using everything mentioned so far.
+
+```javascript
+#loader gregtech
+
+import mods.gregtech.material.MaterialBuilder;
+import mods.gregtech.material.Material;
+
+var specialSteel = MaterialBuilder("special_steel") // name
     .fluid("gas", false) // gas without block
-    .dust() // has dust
-    .ingot() // has ingot
+    .ingot() // has ingot (and therefore dust)
+    .color(0x0000FF) // pure blue
     .toolStats(10, 3, 256, 21) // tool stats
-    .blastTemp(1000) // EBF temperature
+    .blastTemp(2900) // EBF temperature
     .ore() // has ore blocks
-    .addOreByproducts(gold, copper) // add byproducts
-    .cableProperties(0, 2, 0, true) // add cables
-    .build();
+    .addOreByproducts(<material:gold>, <material:copper>) // add byproducts
+    .cableProperties(128, 2, 4, false) // add cables
+    .build(); // build the actual material
 ```
 
 ### MaterialIconSet.
@@ -501,15 +590,3 @@ gold.setFormula("AggA"); // set formula
 var formula = gold.getChemicalFormula(); // "AggA"
 gold.addFlag("generate_long_rod", "generate_gear"); // add gold long rod, add gold gear
 ```
-
-
-
-
-
-
-
-
-
-
-
-
