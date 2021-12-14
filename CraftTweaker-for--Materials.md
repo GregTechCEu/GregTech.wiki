@@ -1,3 +1,5 @@
+# Introduction
+
 ### Firstly, you should know what a **Material** actually is.
 
 Material is the basis of CEu. It defines a substance and its properties. It usually takes the form of an **element** (i.e. Oxygen) or a **compound** (i.e. Water), but it can also take the form of something weird like the **Eye of Ender**.
