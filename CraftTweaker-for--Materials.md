@@ -1,6 +1,6 @@
 ### Firstly, you should know what a **Material** actually is.
 
-Material is the basis of CEu. It defines a substance and its properties. It usually takes the form of an **element** (i.e. Oxygen) or a **compound** (i.e. Water), but it can also take the form of something weird like the **Eye of Ender**.# ## ### # 
+Material is the basis of CEu. It defines a substance and its properties. It usually takes the form of an **element** (i.e. Oxygen) or a **compound** (i.e. Water), but it can also take the form of something weird like the **Eye of Ender**.
 
 ### Which Properties are defined?
 
@@ -53,6 +53,8 @@ Firstly, materials cannot be made in any normal CraftTweaker script. They need a
 ```
 
 Materials are created using a system called `MaterialBuilder`. If you've used GregTech CE and CEu's system for adding machine recipes, this will feel very similar.
+
+All Materials need a number `id` and a `name`. The `id` must be from 0-32768, however, Ids 32000+ are reserved for crafttweaker. No add-on developer is supposed to use ids in that range, so there should be no worry about conflicts. 700+ materials is more than all of CEu uses by itself too! The `name` must be all lowercase, contain no spaces, and not have special characters (@, %, etc).
 
 ```javascript
 #loader gregtech
@@ -656,53 +658,115 @@ val rare_gold = MaterialBuilder(32005, "rare_gold")
     .build();
 ```
 
-### Modify existing Materials.  
-You can get Materials by the **MaterialRegistry**.
+# Modifying existing Materials.
+
+See the **Retrieving Existing Materials** section for information on retrieving existing materials.
+
+The material registry can do more than just get materials.
+
+_`MaterialRegistry.get(String materialName)`_
+ * `materialName` - get a `Material` by its unlocalized name.
+
+
+_`MaterialRegistry.getAllMaterials()`_ get 
+* get a list of every material registered
+
+
+Materials also have more methods and fields.
 
 **Getters:**
 
-_`MaterialRegistry.get(String materialName)`_ get `Material` by name.
+_`getChemicalFormula()`_
 
-_`MaterialRegistry.getAllMaterials()`_ get `Material` List.
+ * returns a string representation of the internal chemical formula (i.e. "H2O")
 
-_`getChemicalFormula()`_ get default formula.
 
 _`materialRGB`_ get default materialRGB.
 
-_`radioactive`_ get default radioactive.
+ * returns the in color of the material
 
-_`protons`_ get default protons.
 
-_`neutrons`_ get default neutrons.
+_`radioactive`_
 
-_`mass`_ get default mass.
+ * returns whether the material is radioactive
 
-_`averageProtons`_ get default averageProtons.
 
-_`averageNeutrons`_ get default averageNeutrons.
+_`protons`_
 
-_`averageMass`_ get default averageMass.
+ * returns the number of protons in the material
 
-_`blastTemperature`_ get default blastTemperature.
+
+_`neutrons`_
+
+ * returns the number of neutrons in the material
+
+
+_`mass`_ 
+
+ * returns the total amount of mass in the material
+
+
+_`averageProtons`_
+
+ * returns the amount of protons divided by total amount of components in the material
+
+
+_`averageNeutrons`_
+
+ * returns the amount of neutrons divided by total amount of components in the material
+
+
+_`averageMass`_
+
+ * returns the amount of mass divided by total amount of components in the material
+
+_`blastTemperature`_
+
+ * returns the material's blast furnace temperature
+
 
 _`camelCaseName`_ get default camelCaseName.
+ * returns the string camelCase form of the material's unlocalized name. I.e. a name of "my_material" returns "myMaterial"
 
-_`unlocalizedName`_ get default unlocalizedName.
 
-_`localizedName`_ get default localizedName.
+_`unlocalizedName`_
 
-_`name`_ get default name.
+ * returns the string of the material's unlocalized name
+
+
+_`localizedName`_
+
+ * returns the string of the material's localized (translated) name
+
+
+_`name`_
+
+ * returns toString() used on the material internally
+
+
 
 **Setters:**
 
-_`setFormula(String formula, @Optional boolean withFormatting)`_ Set the formula of this Material.
+_`setFormula(String formula, @Optional boolean withFormatting)`_
 
-_`addFlags(String... names)`_ Add additional flags to this Material.
+Sets the internal formula and thus tooltip of this Material.
+ * `formula` - the string to set the formula to
+ * `@Optional withFormatting` - whether to apply number formatting (subscripts, etc) to the formula and tooltip
 
-_`setMaterialRGB(int materialRGB)`_ Set the color of this Material.
 
-_`setFormula(String formula, @Optional boolean withFormatting)`_ Set the formula of this Material.
+_`addFlags(String[] names)`_ 
 
+Adds additional flags to this Material.
+ * `names` - a string array of flags to add
+
+
+_`setMaterialRGB(int materialRGB)`_ 
+
+Sets the color of this Material.
+ * `materialRGB` - the int color to set. Accepts the raw int value or values in the `0x` format.
+
+
+## Example
 ```javascript
 #loader gregtech
 import mods.gregtech.material.MaterialRegistry;
@@ -711,7 +775,7 @@ import mods.gregtech.material.Material;
 var gold = MaterialRegistry.get("gold");
 var name = gold.name; // "gold"
 var color = gold.materialRGB; // 0xFFE650
-gold.setFormula("AggA"); // set formula
-var formula = gold.getChemicalFormula(); // "AggA"
+gold.setFormula("(Au)2Au", true); // set formula
+var formula = gold.getChemicalFormula(); // "(Au)2Au"
 gold.addFlag("generate_long_rod", "generate_gear"); // add gold long rod, add gold gear
 ```
