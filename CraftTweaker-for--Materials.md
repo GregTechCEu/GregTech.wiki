@@ -10,7 +10,7 @@ The **Material** specifies whether it has a **Fluid** property, **plasma** prope
 
 ### What else does it define?
 
-You can additionally define **Colors**, **Flags** (indicators for specific attributes), **MaterialIconSet** (textures), **CableProperties**, **Element**, **Formula** (tooltips), **Components** and more. Don't worry, they are not complicated, will be introduced in detail below.
+You can additionally define **Colors**, **Flags** (indicators for specific attributes), **MaterialIconSet** (textures), **CableProperties**, **Element**, **Formula** (tooltips), **Components** and more. Don't worry, they are not complicated, and will be introduced in detail below.
 
 ***
 
