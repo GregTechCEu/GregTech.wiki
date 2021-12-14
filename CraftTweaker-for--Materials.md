@@ -403,6 +403,7 @@ Available MaterialFlags for Materials with `OreProperty`:
 * `"high_sifter_output"`: If this material has a higher output when the Crushed Purified Ore is processed in the Sifter.
 
 
+### Adding Flags to a Material
 
 `flags`: _`flags(string[] names)`_ 
 Add MaterialFlags to this Material.
@@ -430,181 +431,230 @@ var specialSteelFlagged = MaterialBuilder(32005, "special_steel_flagged") // nam
     .build(); // build the actual material
 ```
 
-### Element.
-The **Element** use to specify a material as an elemental and affects its chemical fomular. CEu basically has the periodic table, so you probably won't need it. 
+## Elements
+`Element` is used to specify a material as element. CEu has the periodic table, so you probably won't need it much. 
 
-**Elements.add**: _`Elements.add(long protons, long neutrons, long halfLifeSeconds, String decayTo, String name, String symbol, boolean isIsotope)`_ 
+`Elements.add`: _`Elements.add(long protons, long neutrons, long halfLifeSeconds, String decayTo, String name, String symbol, boolean isIsotope)`_ 
 Add a new element.
 * `protons` – Amount of Protons
-* `neutrons` – Amount of Neutrons (I could have made mistakes with the Neutron amount calculation, please tell me if I did something wrong)
-* `halfLifeSeconds` – Amount of Half Life this Material has in Seconds. -1 for stable Materials
-* `decayTo` – String representing the Elements it decays to. Separated by an '&' Character
+* `neutrons` – Amount of Neutrons
+* `halfLifeSeconds` – Amount of Half Life this Material has in Seconds. `-1` for stable Materials
+* `decayTo` – String representing the Elements it decays to. Separated by an '&' character
 * `name` – Name of the Element
 * `symbol` – Symbol of the Element
 
-**Elements.get**: _`Elements.get(String name)`_ 
+`Elements.get`: _`Elements.get(String name)`_ 
+* `name` - the name of the element
 Get the element by name.
 
-Existing elements: 
+protons | netrons   | halfLifeSeconds   | decayTo   | name                  | symbol | isIsotope
+--------|-----------|-------------------|-----------|-----------------------|--------|----------
+1       | 0         | -1                | null      | "Hydrogen"            | "H"       | false
+1       | 1         | -1                | "H"       | "Deuterium"           | "D"       | true
+1       | 2         | -1                | "D"       | "Tritium"             | "T"       | true
+2       | 2         | -1                | null      | "Helium"              | "He"      | false
+2       | 1         | -1                | "H&D"     | "Helium-3"            | "He-3"    | true
+3       | 4         | -1                | null      | "Lithium"             | "Li"      | false
+4       | 5         | -1                | null      | "Beryllium"           | "Be"      | false
+5       | 5         | -1                | null      | "Boron"               | "B"       | false
+6       | 6         | -1                | null      | "Carbon"              | "C"       | false
+7       | 7         | -1                | null      | "Nitrogen"            | "N"       | false
+8       | 8         | -1                | null      | "Oxygen"              | "O"       | false
+9       | 9         | -1                | null      | "Fluorine"            | "F"       | false
+10      | 10        | -1                | null      | "Neon"                | "Ne"      | false
+11      | 11        | -1                | null      | "Sodium"              | "Na"      | false
+12      | 12        | -1                | null      | "Magnesium"           | "Mg"      | false
+13      | 13        | -1                | null      | "Aluminium"           | "Al"      | false
+14      | 14        | -1                | null      | "Silicon"             | "Si"      | false
+15      | 15        | -1                | null      | "Phosphorus"          | "P"       | false
+16      | 16        | -1                | null      | "Sulfur"              | "S"       | false
+17      | 18        | -1                | null      | "Chlorine"            | "Cl"      | false
+18      | 22        | -1                | null      | "Argon"               | "Ar"      | false
+19      | 20        | -1                | null      | "Potassium"           | "K"       | false
+20      | 20        | -1                | null      | "Calcium"             | "Ca"      | false
+21      | 24        | -1                | null      | "Scandium"            | "Sc"      | false
+22      | 26        | -1                | null      | "Titanium"            | "Ti"      | false
+23      | 28        | -1                | null      | "Vanadium"            | "V"       | false
+24      | 28        | -1                | null      | "Chrome"              | "Cr"      | false
+25      | 30        | -1                | null      | "Manganese"           | "Mn"      | false
+26      | 30        | -1                | null      | "Iron"                | "Fe"      | false
+27      | 32        | -1                | null      | "Cobalt"              | "Co"      | false
+28      | 30        | -1                | null      | "Nickel"              | "Ni"      | false
+29      | 34        | -1                | null      | "Copper"              | "Cu"      | false
+30      | 35        | -1                | null      | "Zinc"                | "Zn"      | false
+31      | 39        | -1                | null      | "Gallium"             | "Ga"      | false
+32      | 40        | -1                | null      | "Germanium"           | "Ge"      | false
+33      | 42        | -1                | null      | "Arsenic"             | "As"      | false
+34      | 45        | -1                | null      | "Selenium"            | "Se"      | false
+35      | 45        | -1                | null      | "Bromine"             | "Br"      | false
+36      | 48        | -1                | null      | "Krypton"             | "Kr"      | false
+37      | 48        | -1                | null      | "Rubidium"            | "Rb"      | false
+38      | 49        | -1                | null      | "Strontium"           | "Sr"      | false
+39      | 50        | -1                | null      | "Yttrium"             | "Y"       | false
+40      | 51        | -1                | null      | "Zirconium"           | "Zr"      | false
+41      | 53        | -1                | null      | "Niobium"             | "Nb"      | false
+42      | 53        | -1                | null      | "Molybdenum"          | "Mo"      | false
+43      | 55        | -1                | null      | "Technetium"          | "Tc"      | false
+44      | 57        | -1                | null      | "Ruthenium"           | "Ru"      | false
+45      | 58        | -1                | null      | "Rhodium"             | "Rh"      | false
+46      | 60        | -1                | null      | "Palladium"           | "Pd"      | false
+47      | 60        | -1                | null      | "Silver"              | "Ag"      | false
+48      | 64        | -1                | null      | "Cadmium"             | "Cd"      | false
+49      | 65        | -1                | null      | "Indium"              | "In"      | false
+50      | 68        | -1                | null      | "Tin"                 | "Sn"      | false
+51      | 70        | -1                | null      | "Antimony"            | "Sb"      | false
+52      | 75        | -1                | null      | "Tellurium"           | "Te"      | false
+53      | 74        | -1                | null      | "Iodine"              | "I"       | false
+54      | 77        | -1                | null      | "Xenon"               | "Xe"      | false
+55      | 77        | -1                | null      | "Caesium"             | "Cs"      | false
+56      | 81        | -1                | null      | "Barium"              | "Ba"      | false
+57      | 81        | -1                | null      | "Lanthanum"           | "La"      | false
+58      | 82        | -1                | null      | "Cerium"              | "Ce"      | false
+59      | 81        | -1                | null      | "Praseodymium"        | "Pr"      | false
+60      | 84        | -1                | null      | "Neodymium"           | "Nd"      | false
+61      | 83        | -1                | null      | "Promethium"          | "Pm"      | false
+62      | 88        | -1                | null      | "Samarium"            | "Sm"      | false
+63      | 88        | -1                | null      | "Europium"            | "Eu"      | false
+64      | 93        | -1                | null      | "Gadolinium"          | "Gd"      | false
+65      | 93        | -1                | null      | "Terbium"             | "Tb"      | false
+66      | 96        | -1                | null      | "Dysprosium"          | "Dy"      | false
+67      | 97        | -1                | null      | "Holmium"             | "Ho"      | false
+68      | 99        | -1                | null      | "Erbium"              | "Er"      | false
+69      | 99        | -1                | null      | "Thulium"             | "Tm"      | false
+70      | 103       | -1                | null      | "Ytterbium"           | "Yb"      | false
+71      | 103       | -1                | null      | "Lutetium"            | "Lu"      | false
+72      | 106       | -1                | null      | "Hafnium"             | "Hf"      | false
+73      | 107       | -1                | null      | "Tantalum"            | "Ta"      | false
+74      | 109       | -1                | null      | "Tungsten"            | "W"       | false
+75      | 111       | -1                | null      | "Rhenium"             | "Re"      | false
+76      | 114       | -1                | null      | "Osmium"              | "Os"      | false
+77      | 115       | -1                | null      | "Iridium"             | "Ir"      | false
+78      | 117       | -1                | null      | "Platinum"            | "Pt"      | false
+79      | 117       | -1                | null      | "Gold"                | "Au"      | false
+80      | 120       | -1                | null      | "Mercury"             | "Hg"      | false
+81      | 123       | -1                | null      | "Thallium"            | "Tl"      | false
+82      | 125       | -1                | null      | "Lead"                | "Pb"      | false
+83      | 125       | -1                | null      | "Bismuth"             | "Bi"      | false
+84      | 124       | -1                | null      | "Polonium"            | "Po"      | false
+85      | 124       | -1                | null      | "Astatine"            | "At"      | false
+86      | 134       | -1                | null      | "Radon"               | "Rn"      | false
+87      | 134       | -1                | null      | "Francium"            | "Fr"      |false
+88      | 136       | -1                | null      | "Radium"              | "Ra"      | false
+89      | 136       | -1                | null      | "Actinium"            | "Ac"      | false
+90      | 140       | -1                | null      | "Thorium"             | "Th"      | false
+91      | 138       | -1                | null      | "Protactinium"        | "Pa"      | false
+92      | 146       | -1                | null      | "Uranium"             | "U"       | false
+92      | 146       | -1                | null      | "Uranium-238"         | "U-238"   | false
+92      | 143       | -1                | null      | "Uranium-235"         | "U-235"   | true
+93      | 144       | -1                | null      | "Neptunium"           | "Np"      | false
+94      | 152       | -1                | null      | "Plutonium"           | "Pu"      | false
+94      | 145       | -1                | null      | "Plutonium-239"       | "Pu-239"  | false
+94      | 149       | -1                | null      | "Plutonium-241"       | "Pu-241"  | true
+95      | 150       | -1                | null      | "Americium"           | "Am"      | false
+96      | 153       | -1                | null      | "Curium"              | "Cm"      | false
+97      | 152       | -1                | null      | "Berkelium"           | "Bk"      | false
+98      | 153       | -1                | null      | "Californium"         | "Cf"      | false
+99      | 153       | -1                | null      | "Einsteinium"         | "Es"      | false
+100     | 157       | -1                | null      | "Fermium"             | "Fm"      | false
+101     | 157       | -1                | null      | "Mendelevium"         | "Md"      | false
+102     | 157       | -1                | null      | "Nobelium"            | "No"      | false
+103     | 159       | -1                | null      | "Lawrencium"          | "Lr"      | false
+104     | 161       | -1                | null      | "Rutherfordium"       | "Rf"      | false
+105     | 163       | -1                | null      | "Dubnium"             | "Db"      | false
+106     | 165       | -1                | null      | "Seaborgium"          | "Sg"      | false
+107     | 163       | -1                | null      | "Bohrium"             | "Bh"      | false
+108     | 169       | -1                | null      | "Hassium"             | "Hs"      | false
+109     | 167       | -1                | null      | "Meitnerium"          | "Mt"      | false
+110     | 171       | -1                | null      | "Darmstadtium"        | "Ds"      | false
+111     | 169       | -1                | null      | "Roentgenium"         | "Rg"      | false
+112     | 173       | -1                | null      | "Copernicium"         | "Cn"      | false
+113     | 171       | -1                | null      | "Nihonium"            | "Nh"      | false
+114     | 175       | -1                | null      | "Flerovium"           | "Fl"      | false
+115     | 173       | -1                | null      | "Moscovium"           | "Mc"      | false
+116     | 177       | -1                | null      | "Livermorium"         | "Lv"      | false
+117     | 177       | -1                | null      | "Tennessine"          | "Ts"      | false
+118     | 176       | -1                | null      | "Oganesson"           | "Og"      | false
+119     | 178       | -1                | null      | "Tritanium"           | "Tr"      | false
+120     | 180       | -1                | null      | "Duranium"            | "Dr"      | false
+125     | 198       | -1                | null      | "Trinium"             | "Ke"      | false
+174     | 352       | 140               | null      | "Naquadah"            | "Nq"      | true
+174     | 354       | 140               | null      | "NaquadahEnriched"    | "Nq+"     | true
+174     | 348       | 140               | null      | "Naquadria"           | "Nq"      | true
+0       | 1000      | -1                | null      | "Neutronium"          | "Nt"      | false
+750     | 1000      | -1                | null      | "Adamantium"          | "Ad"      | false
+850     | 900       | -1                | null      | "Vibranium"           | "Vb"      | false
+550     | 670       | -1                | null      | "Taranium"            | "Tn"      | false
 
-* **H**: 1, 0, -1, null, "Hydrogen", "H", false
-* **D**: 1, 1, -1, "H", "Deuterium", "D", true
-* **T**: 1, 2, -1, "D", "Tritium", "T", true
-* **He**: 2, 2, -1, null, "Helium", "He", false
-* **He3**: 2, 1, -1, "H&D", "Helium-3", "He-3", true
-* **Li**: 3, 4, -1, null, "Lithium", "Li", false
-* **Be**: 4, 5, -1, null, "Beryllium", "Be", false
-* **B**: 5, 5, -1, null, "Boron", "B", false
-* **C**: 6, 6, -1, null, "Carbon", "C", false
-* **N**: 7, 7, -1, null, "Nitrogen", "N", false
-* **O**: 8, 8, -1, null, "Oxygen", "O", false
-* **F**: 9, 9, -1, null, "Fluorine", "F", false
-* **Ne**: 10, 10, -1, null, "Neon", "Ne", false
-* **Na**: 11, 11, -1, null, "Sodium", "Na", false
-* **Mg**: 12, 12, -1, null, "Magnesium", "Mg", false
-* **Al**: 13, 13, -1, null, "Aluminium", "Al", false
-* **Si**: 14, 14, -1, null, "Silicon", "Si", false
-* **P**: 15, 15, -1, null, "Phosphorus", "P", false
-* **S**: 16, 16, -1, null, "Sulfur", "S", false
-* **Cl**: 17, 18, -1, null, "Chlorine", "Cl", false
-* **Ar**: 18, 22, -1, null, "Argon", "Ar", false
-* **K**: 19, 20, -1, null, "Potassium", "K", false
-* **Ca**: 20, 20, -1, null, "Calcium", "Ca", false
-* **Sc**: 21, 24, -1, null, "Scandium", "Sc", false
-* **Ti**: 22, 26, -1, null, "Titanium", "Ti", false
-* **V**: 23, 28, -1, null, "Vanadium", "V", false
-* **Cr**: 24, 28, -1, null, "Chrome", "Cr", false
-* **Mn**: 25, 30, -1, null, "Manganese", "Mn", false
-* **Fe**: 26, 30, -1, null, "Iron", "Fe", false
-* **Co**: 27, 32, -1, null, "Cobalt", "Co", false
-* **Ni**: 28, 30, -1, null, "Nickel", "Ni", false
-* **Cu**: 29, 34, -1, null, "Copper", "Cu", false
-* **Zn**: 30, 35, -1, null, "Zinc", "Zn", false
-* **Ga**: 31, 39, -1, null, "Gallium", "Ga", false
-* **Ge**: 32, 40, -1, null, "Germanium", "Ge", false
-* **As**: 33, 42, -1, null, "Arsenic", "As", false
-* **Se**: 34, 45, -1, null, "Selenium", "Se", false
-* **Br**: 35, 45, -1, null, "Bromine", "Br", false
-* **Kr**: 36, 48, -1, null, "Krypton", "Kr", false
-* **Rb**: 37, 48, -1, null, "Rubidium", "Rb", false
-* **Sr**: 38, 49, -1, null, "Strontium", "Sr", false
-* **Y**: 39, 50, -1, null, "Yttrium", "Y", false
-* **Zr**: 40, 51, -1, null, "Zirconium", "Zr", false
-* **Nb**: 41, 53, -1, null, "Niobium", "Nb", false
-* **Mo**: 42, 53, -1, null, "Molybdenum", "Mo", false
-* **Tc**: 43, 55, -1, null, "Technetium", "Tc", false
-* **Ru**: 44, 57, -1, null, "Ruthenium", "Ru", false
-* **Rh**: 45, 58, -1, null, "Rhodium", "Rh", false
-* **Pd**: 46, 60, -1, null, "Palladium", "Pd", false
-* **Ag**: 47, 60, -1, null, "Silver", "Ag", false
-* **Cd**: 48, 64, -1, null, "Cadmium", "Cd", false
-* **In**: 49, 65, -1, null, "Indium", "In", false
-* **Sn**: 50, 68, -1, null, "Tin", "Sn", false
-* **Sb**: 51, 70, -1, null, "Antimony", "Sb", false
-* **Te**: 52, 75, -1, null, "Tellurium", "Te", false
-* **I**: 53, 74, -1, null, "Iodine", "I", false
-* **Xe**: 54, 77, -1, null, "Xenon", "Xe", false
-* **Cs**: 55, 77, -1, null, "Caesium", "Cs", false
-* **Ba**: 56, 81, -1, null, "Barium", "Ba", false
-* **La**: 57, 81, -1, null, "Lanthanum", "La", false
-* **Ce**: 58, 82, -1, null, "Cerium", "Ce", false
-* **Pr**: 59, 81, -1, null, "Praseodymium", "Pr", false
-* **Nd**: 60, 84, -1, null, "Neodymium", "Nd", false
-* **Pm**: 61, 83, -1, null, "Promethium", "Pm", false
-* **Sm**: 62, 88, -1, null, "Samarium", "Sm", false
-* **Eu**: 63, 88, -1, null, "Europium", "Eu", false
-* **Gd**: 64, 93, -1, null, "Gadolinium", "Gd", false
-* **Tb**: 65, 93, -1, null, "Terbium", "Tb", false
-* **Dy**: 66, 96, -1, null, "Dysprosium", "Dy", false
-* **Ho**: 67, 97, -1, null, "Holmium", "Ho", false
-* **Er**: 68, 99, -1, null, "Erbium", "Er", false
-* **Tm**: 69, 99, -1, null, "Thulium", "Tm", false
-* **Yb**: 70, 103, -1, null, "Ytterbium", "Yb", false
-* **Lu**: 71, 103, -1, null, "Lutetium", "Lu", false
-* **Hf**: 72, 106, -1, null, "Hafnium", "Hf", false
-* **Ta**: 73, 107, -1, null, "Tantalum", "Ta", false
-* **W**: 74, 109, -1, null, "Tungsten", "W", false
-* **Re**: 75, 111, -1, null, "Rhenium", "Re", false
-* **Os**: 76, 114, -1, null, "Osmium", "Os", false
-* **Ir**: 77, 115, -1, null, "Iridium", "Ir", false
-* **Pt**: 78, 117, -1, null, "Platinum", "Pt", false
-* **Au**: 79, 117, -1, null, "Gold", "Au", false
-* **Hg**: 80, 120, -1, null, "Mercury", "Hg", false
-* **Tl**: 81, 123, -1, null, "Thallium", "Tl", false
-* **Pb**: 82, 125, -1, null, "Lead", "Pb", false
-* **Bi**: 83, 125, -1, null, "Bismuth", "Bi", false
-* **Po**: 84, 124, -1, null, "Polonium", "Po", false
-* **At**: 85, 124, -1, null, "Astatine", "At", false
-* **Rn**: 86, 134, -1, null, "Radon", "Rn", false
-* **Fr**: 87, 134, -1, null, "Francium", "Fr", false
-* **Ra**: 88, 136, -1, null, "Radium", "Ra", false
-* **Ac**: 89, 136, -1, null, "Actinium", "Ac", false
-* **Th**: 90, 140, -1, null, "Thorium", "Th", false
-* **Pa**: 91, 138, -1, null, "Protactinium", "Pa", false
-* **U**: 92, 146, -1, null, "Uranium", "U", false
-* **U238**: 92, 146, -1, null, "Uranium-238", "U-238", false
-* **U235**: 92, 143, -1, null, "Uranium-235", "U-235", true
-* **Np**: 93, 144, -1, null, "Neptunium", "Np", false
-* **Pu**: 94, 152, -1, null, "Plutonium", "Pu", false
-* **Pu239**: 94, 145, -1, null, "Plutonium-239", "Pu-239", false
-* **Pu241**: 94, 149, -1, null, "Plutonium-241", "Pu-241", true
-* **Am**: 95, 150, -1, null, "Americium", "Am", false
-* **Cm**: 96, 153, -1, null, "Curium", "Cm", false
-* **Bk**: 97, 152, -1, null, "Berkelium", "Bk", false
-* **Cf**: 98, 153, -1, null, "Californium", "Cf", false
-* **Es**: 99, 153, -1, null, "Einsteinium", "Es", false
-* **Fm**: 100, 157, -1, null, "Fermium", "Fm", false
-* **Md**: 101, 157, -1, null, "Mendelevium", "Md", false
-* **No**: 102, 157, -1, null, "Nobelium", "No", false
-* **Lr**: 103, 159, -1, null, "Lawrencium", "Lr", false
-* **Rf**: 104, 161, -1, null, "Rutherfordium", "Rf", false
-* **Db**: 105, 163, -1, null, "Dubnium", "Db", false
-* **Sg**: 106, 165, -1, null, "Seaborgium", "Sg", false
-* **Bh**: 107, 163, -1, null, "Bohrium", "Bh", false
-* **Hs**: 108, 169, -1, null, "Hassium", "Hs", false
-* **Mt**: 109, 167, -1, null, "Meitnerium", "Mt", false
-* **Ds**: 110, 171, -1, null, "Darmstadtium", "Ds", false
-* **Rg**: 111, 169, -1, null, "Roentgenium", "Rg", false
-* **Cn**: 112, 173, -1, null, "Copernicium", "Cn", false
-* **Nh**: 113, 171, -1, null, "Nihonium", "Nh", false
-* **Fl**: 114, 175, -1, null, "Flerovium", "Fl", false
-* **Mc**: 115, 173, -1, null, "Moscovium", "Mc", false
-* **Lv**: 116, 177, -1, null, "Livermorium", "Lv", false
-* **Ts**: 117, 177, -1, null, "Tennessine", "Ts", false
-* **Og**: 118, 176, -1, null, "Oganesson", "Og", false
-* **Tr**: 119, 178, -1, null, "Tritanium", "Tr", false
-* **Dr**: 120, 180, -1, null, "Duranium", "Dr", false
-* **Ke**: 125, 198, -1, null, "Trinium", "Ke", false
-* **Nq**: 174, 352, 140, null, "Naquadah", "Nq", true
-* **Nq1**: 174, 354, 140, null, "NaquadahEnriched", "Nq+", true
-* **Nq2**: 174, 348, 140, null, "Naquadria", "*Nq*", true
-* **Nt**: 0, 1000, -1, null, "Neutronium", "Nt", false
-* **Ad**: 750, 1000, -1, null, "Adamantium", "Ad", false
-* **Vb**: 850, 900, -1, null, "Vibranium", "Vb", false
-* **Tn**: 550, 670, -1, null, "Taranium", "Tn", false
-
-**element**: _`element(String elementName)`_ 
-Set the element of this Material.
-* elementName - names of the element.
-
+### Elemental Material Example
 ```
+#loader gregtech
 import mods.gregtech.material.MaterialBuilder;
 import mods.gregtech.material.Material;
 import mods.gregtech.material.Elements;
 
-var Au = Elements.get(Au); // get an existing element.
-var name = Au.name; // "Gold"
-var symbol = Au.symbol; // "Au"
-var protons = Au.protons // 79
-var neutrons = Au.neutrons// 117
-var mass = Au.mass // 196
-
 var CEu = Elements.add(999, 999, -1, null, "GTCEu", "CEu", false); // create a new element.
 
-var myMaterial = MaterialBuilder("my_material").element("CEu").build(); // register my element.
+var element_material = MaterialBuilder(32006, "element_material").element(CEu).build();
+
+
+var Au = Elements.get("Gold"); // get an existing element.
+
+var element_material = MaterialBuilder(32007, "element_material").element(Au).build();
 ```
 
 ***
+# Material Creation Full Examples
+```javascript
+#loader gregtech
+#priority 10000
+
+import mods.gregtech.material.MaterialBuilder;
+import mods.gregtech.material.Material;
+
+val red_iron = MaterialBuilder(32000, "red_iron")
+    .ingot().fluid()
+    .color(0xF7B29B)
+    .flags(["generate_plate", "generate_rod", "generate_gear", "decomposition_by_centrifuging"])
+    .components([<material:iron> * 1, <material:redstone> * 1])
+    .cableProperties(32, 2, 1)
+    .build();
+
+val glowing_redstone = MaterialBuilder(32001, "glowing_redstone")
+    .dust()
+    .color(0x774D05).iconSet("bright")
+    .flags(["decomposition_by_centrifuging"])
+    .components([<material:glowstone> * 1, <material:redstone> * 1])
+    .build();
+
+val rare_iron = MaterialBuilder(32002, "rare_iron")
+    .ingot().fluid()
+    .color(0x6AE26E).iconSet("bright")
+    .flags(["generate_plate", "generate_rod", "generate_gear", "disable_decomposition"])
+    .components([<material:iron> * 1, <material:rare_earth> * 1])
+    .cableProperties(8, 2, 1)
+    .build();
+
+val obsidian_steel = MaterialBuilder(32003, "obsidian_steel")
+    .ingot().fluid()
+    .color(0x414751).iconSet("metallic")
+    .flags(["generate_plate", "generate_rod", "disable_decomposition"])
+    .components([<material:steel> * 1, <material:obsidian> * 1])
+    .build();
+
+val silicon_steel = MaterialBuilder(32004, "silicon_steel")
+    .ingot().fluid()
+    .color(0xB2C0C1).iconSet("shiny")
+    .flags(["generate_plate", "generate_rod", "generate_gear", "decomposition_by_centrifuging"])
+    .components([<material:steel> * 1, <material:silicon> * 1])
+    .build();
+
+val rare_gold = MaterialBuilder(32005, "rare_gold")
+    .ingot().fluid()
+    .color(0x755C40)
+    .flags(["generate_plate", "disable_decomposition"])
+    .components([<material:gold> * 1, <material:rare_earth> * 1])
+    .build();
+```
 
 ### Modify existing Materials.  
 You can get Materials by the **MaterialRegistry**.
