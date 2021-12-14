@@ -63,7 +63,7 @@ import mods.gregtech.material.Material;
 
 /* 
  * This does not do much on its own. 
- * It assigns a variable to a new MaterialBuilder, with a material id of 32000, and a material name of "my_material".
+ * It assigns a variable to a new MaterialBuilder, with an id of 32000, and a name of "my_material".
  */ 
 var my_material_builder = MaterialBuilder(32000, "my_material");
 ```
@@ -77,7 +77,7 @@ import mods.gregtech.material.Material;
 
 /* 
  * This will not work quite yet. Read on to learn what else this needs!
- * It would assign a variable to a new Material, with a material id of 32001, and a material name of "my_real_material".
+ * It would assign a variable to a new Material, with an id of 32001, and a name of "my_real_material".
  * 
  * Use .build() to finish building a material. This is what actually creates it.
  */ 
@@ -252,7 +252,7 @@ This is example of a material using everything mentioned so far.
 import mods.gregtech.material.MaterialBuilder;
 import mods.gregtech.material.Material;
 
-var specialSteel = MaterialBuilder("special_steel") // name
+var specialSteel = MaterialBuilder(32002, "special_steel") // name
     .fluid("gas", false) // gas without block
     .ingot() // has ingot (and therefore dust)
     .color(0x0000FF) // pure blue
@@ -264,29 +264,44 @@ var specialSteel = MaterialBuilder("special_steel") // name
     .build(); // build the actual material
 ```
 
-### MaterialIconSet.
-The **MaterialIconSet** will determine the appearance of the material.
+## Changing Material Appearances.
+You may have noticed from testing the above example that the material's textures looks like the same style as many others. This is called the `MaterialIconSet`. This entire next section is dedicated to explaining this system and how to use it.
 
-Available MaterialIconSet are: **"NONE", "METALLIC", "DULL", "MAGNETIC", "QUARTZ", "DIAMOND", "EMERALD", "SHINY", "ROUGH", "FINE", "SAND", "FLINT", "RUBY",  "LAPIS", "FLUID", "GAS", "LIGNITE", "OPAL", "GLASS", "WOOD", "GEM_HORIZONTAL", "GEM_VERTICAL", "PAPER", "NETHERSTAR", "BRIGHT"**.
+Available **MaterialIconSets** are: `"NONE"`, `"METALLIC"`, `"DULL"`, `"MAGNETIC"`, `"QUARTZ"`, `"DIAMOND"`, `"EMERALD"`, `"SHINY"`, `"ROUGH"`, `"FINE"`, `"SAND"`, `"FLINT"`, `"RUBY"`,  `"LAPIS"`, `"FLUID"`, `"GAS"`, `"LIGNITE"`, `"OPAL"`, `"GLASS"`, `"WOOD"`, `"GEM_HORIZONTAL"`, `"GEM_VERTICAL"`, `"PAPER"`, `"NETHERSTAR"`, `"BRIGHT"`.
 
-For example, the following figure shows the appearance of two ores with different Materialiconsets.
+For example, the following image shows the appearance of ores with different MaterialIconSets.
 ![](https://user-images.githubusercontent.com/18493855/143435701-058dcfea-ea35-4976-a7ba-7901fa791e36.png)
 
-**iconSet**: _`iconSet(String iconSet)`_ 
-Set the MaterialIconSet of this Material. Defaults vary depending on if the Material has a: 
+The MaterialIconSet of a material, which determines all of its textures, is set with a single method.
 
-* `GemProperty`, it will default to **"GEM_VERTICAL"**
-* `IngotProperty` or `DustProperty`, it will default to **"DULL"**
-* `FluidProperty`, it will default to either **"FLUID"** or **"GAS"**, depending on the FluidType
-* `PlasmaProperty`, it will default to **"FLUID"**
+`iconSet`: _`iconSet(String iconSet)`_
 
-Default will be determined by first-found Property in this order, unless specified.
+Sets the `MaterialIconSet` of this Material. Defaults vary depending on if the Material has: 
+* `GemProperty` - defaults to `"GEM_VERTICAL"`
+* `IngotProperty` or `DustProperty` - defaults to `"DULL"`
+* `FluidProperty` - defaults to either `"FLUID"` or `"GAS"`, depending on the `FluidType`
+* `PlasmaProperty` - defaults to `"FLUID"`, but will receive a special plasma texture regardless.
 
+The default will be determined by the property found first in this order.
+
+### Example with a MaterialIconSet:
 ```javascript
+#loader gregtech
+
 import mods.gregtech.material.MaterialBuilder;
 import mods.gregtech.material.Material;
 
-var myMaterial = MaterialBuilder("my_material").iconSet("QUARTZ").build();
+var specialSteelTextured = MaterialBuilder(32003, "special_steel_textured") // name
+    .fluid("gas", false) // gas without block
+    .ingot() // has ingot (and therefore dust)
+    .color(0x0000FF) // pure blue
+    .iconSet("shiny") // iconset to the shiny type
+    .toolStats(10, 3, 256, 21) // tool stats
+    .blastTemp(2900) // EBF temperature
+    .ore() // has ore blocks
+    .addOreByproducts(<material:gold>, <material:copper>) // add byproducts
+    .cableProperties(128, 2, 4, false) // add cables
+    .build(); // build the actual material
 ```
 
 ### Component.
