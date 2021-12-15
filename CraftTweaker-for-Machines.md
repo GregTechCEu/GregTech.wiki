@@ -2,7 +2,7 @@
 
 GTCEu stores all recipes in something called a `RecipeMap`, which can be added to or removed from. To retrieve RecipeMaps, you need to import the corresponding package: `import mods.gregtech.recipe.RecipeMap`.
 
-Recipes are defined by name, and are also retieved by their name.
+RecipeMaps are defined by name, and are also retrieved by their name.
 
 Example:
 
@@ -114,7 +114,7 @@ RecipeBuilders are what actually create the recipes for machines. It is very sim
 
 For those who have used CE's RecipeBuilders in the past: the `Primitive Blast Furnace` and `Coke Oven` **are no longer special cases**, and now use the normal `RecipeBuilder` syntax.
 
-After getting a instance of `RecipeMap`, you can define recipes by using their builder. It is a bit like `Stream<T>` in Java, with full functionality to control your recipe's behaviour.
+After getting a instance of `RecipeMap`, you can define recipes by using their builder. It is a bit like `Stream<T>` in Java, with full functionality to control your recipe's behavior.
 
 Starting a builder:
 
@@ -293,7 +293,7 @@ Available Properties:
 
 Configuration Circuits:
 ```javascript
-// Add a configuration circuit to the recipe of the specified configuration number. It must be from 0 to 32 includive.
+// Add a configuration circuit to the recipe of the specified configuration number. It must be from 0 to 32 inclusive.
 .property("circuit", int number)
 ```
 
