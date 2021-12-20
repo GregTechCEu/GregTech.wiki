@@ -9,7 +9,11 @@ Example:
 ```javascript
 import mods.gregtech.recipe.RecipeMap;
 
-val alloy_smelter as RecipeMap = RecipeMap.getByName("alloy_smelter");
+// preferred method
+val alloy_smelter as RecipeMap = <recipemap:alloy_smelter>;
+
+// alternative method
+val alloy_smelter_alternate as RecipeMap = RecipeMap.getByName("alloy_smelter");
 ```
 
 It is often convenient to store these RecipeMaps as `static` or `global` variables for easy use across multiple scripts.
@@ -259,7 +263,7 @@ Call this method instead of `buildAndRegister()` to create the string form of th
 import mods.gregtech.recipe.RecipeMap;
 
 // Brewing Machine
-val brewer as RecipeMap = mods.gregtech.recipe.RecipeMap.getByName("brewery");
+val brewer as RecipeMap = <recipemap:brewery>;
 
 brewer.recipeBuilder()
     .inputs(<ore:ingotWroughtIron>)
@@ -333,7 +337,7 @@ Gas Collector Dimensions:
 import mods.gregtech.recipe.RecipeMap;
 
 // Electric Blast Furnace
-val blast_furnace as RecipeMap = mods.gregtech.recipe.RecipeMap.getByName("electric_blast_furnace");
+val blast_furnace as RecipeMap = <recipemap:electric_blast_furnace>;
 
 blast_furnace.recipeBuilder()
     .inputs(<ore:ingotWroughtIron>)
@@ -351,7 +355,7 @@ Removing a recipe is done by recipe instance itself, so you have to find a recip
 
 Example:
 ```javascript
-val compressor as RecipeMap = RecipeMap.getByName("compressor");
+val compressor as RecipeMap = <recipemap:compressor>;
 
 // findRecipe(long voltage, IItemStack[] inputs, ILiquidStack[] fluidInputs)
 compressor.findRecipe(2, [<minecraft:redstone>], null).remove();
