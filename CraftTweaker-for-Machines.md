@@ -316,6 +316,7 @@ Some properties take different arguments. The `explosives` property can be used 
 
 ```javascript
  // Amount is the integer amount of explosives required to make a recipe work
+ // This will default to using TnT as the explosive for the recipe
 .property("explosives", int amount)
 
 // Specify an IItemStack to be treated as an explosive. 
