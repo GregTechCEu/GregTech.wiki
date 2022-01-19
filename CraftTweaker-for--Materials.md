@@ -779,5 +779,5 @@ var name = gold.name; // "gold"
 var color = gold.materialRGB; // 0xFFE650
 gold.setFormula("(Au)2Au", true); // set formula
 var formula = gold.getChemicalFormula(); // "(Au)2Au"
-gold.addFlag("generate_long_rod", "generate_gear"); // add gold long rod, add gold gear
+gold.addFlags("generate_long_rod", "generate_gear"); // add gold long rod, add gold gear
 ```
