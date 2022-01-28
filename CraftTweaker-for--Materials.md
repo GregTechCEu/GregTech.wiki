@@ -598,7 +598,7 @@ import mods.gregtech.material.Elements;
 
 var CEu = Elements.add(999, 999, -1, null, "GTCEu", "CEu", false); // create a new element.
 
-var element_material = MaterialBuilder(32006, "element_material").element("CEu").build();
+var element_material = MaterialBuilder(32006, "element_material").element("GTCEu").build();
 
 
 var Au = Elements.get("Gold"); // get an existing element.
