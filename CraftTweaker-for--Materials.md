@@ -18,7 +18,7 @@ You can additionally define **Colors**, **Flags** (indicators for specific attri
 There are two good ways to do this: the simple way and the not simple way.
 
 ### The Simple Way
-This method requires the Material to first exist. This method goes off of the material's **Unlocalized Name**, which is the name used before it is translated in a lang file. You can use the trusty `/gt util hand` command to retrieve this, which is listed after the word "Material" in the chat. It works almost exactly like `/ct hand`, but does extra things specifically for GregTech items.
+This method requires the Material to first exist. This method goes off of the material's **Unlocalized Name**, which is the name used before it is translated in a lang file. You can use the trusty `/gt hand` command to retrieve this, which is listed after the word "Material" in the chat. It works almost exactly like `/ct hand`, but does extra things specifically for GregTech items.
 
 ```javascript
 // import the Material class to use Materials
@@ -598,12 +598,12 @@ import mods.gregtech.material.Elements;
 
 var CEu = Elements.add(999, 999, -1, null, "GTCEu", "CEu", false); // create a new element.
 
-var element_material = MaterialBuilder(32006, "element_material").element(CEu).build();
+var element_material = MaterialBuilder(32006, "element_material").element("CEu").build();
 
 
 var Au = Elements.get("Gold"); // get an existing element.
 
-var element_material = MaterialBuilder(32007, "element_material").element(Au).build();
+var element_material = MaterialBuilder(32007, "element_material").element("Gold").build();
 ```
 
 ***
