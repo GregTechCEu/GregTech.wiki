@@ -122,8 +122,10 @@ After getting a instance of `RecipeMap`, you can define recipes by using their b
 
 Starting a builder:
 
-```javascript
+```zs
 my_recipeMap_variable.recipeBuilder();
+// example
+<recipemap:assembler>.recipeBuilder();
 ```
 
 This will not do anything on its own. It requires more methods to be called on top of it in order to create a recipe.
@@ -132,18 +134,26 @@ This will not do anything on its own. It requires more methods to be called on t
 
 ### Item Inputs
 
-```javascript
+```zs
 // IIngredient inputs for the recipe
 .inputs(IIngredient[])
+// examples
+.inputs(<minecraft:iron_ingot>)
+.inputs(<minecraft:iron_ingot>, <ore:dustGold> * 2, <metaitem:plateTitanium>)
+.inputs([<minecraft:iron_ingot>, <ore:dustGold>, <metaitem:plateTitanium> * 64])
 ```
 
 This method takes as many `IIngredients` as the RecipeMap supports.
 
 ### Fluid Inputs
 
-```javascript
+```zs
 // ILiquidStack fluid inputs for the recipe
 .fluidInputs(ILiquidStack[])
+// examples
+.fluidInputs(<liquid:water>)
+.fluidInputs(<liquid:water>, <liquid:brass> * 1296)
+.fluidInputs([<liquid:water> * 288, <liquid:brass>])
 ```
 
 This method takes as many `ILiquidStacks` as the RecipeMap supports. Note that fluid input predicates are not supported.
@@ -152,18 +162,26 @@ It might be required for you to put the arguments of this function in an array (
 
 ### Item Outputs
 
-```javascript
+```zs
 // IItemStack outputs for the recipe
 .outputs(IItemStack[])
+// examples
+.outputs(<minecraft:iron_ingot>)
+.outputs(<minecraft:iron_ingot>, <metaitem:plateTitanium>)
+.outputs([<minecraft:iron_ingot>, <metaitem:plateTitanium> * 64])
 ```
 
 This method takes as many `IItemStacks` as the RecipeMap supports.
 
 ### Fluid Outputs
 
-```javascript
+```zs
 // ILiquidStack fluid outputs for the recipe
 .fluidOutputs(ILiquidStack[])
+// examples
+.fluidOutputs(<liquid:water>)
+.fluidOutputs(<liquid:water>, <liquid:brass> * 1296)
+.fluidOutputs([<liquid:water> * 288, <liquid:brass>])
 ```
 
 This method takes as many `ILiquidStacks` as the RecipeMap supports.
@@ -172,18 +190,23 @@ It might be required for you to put the arguments of this function in an array (
 
 ### Chanced Item Outputs
 
-```javascript
+```zs
 // IItemStack output, intitial output chance, tier output chance boost. 10000 is 100% chance
 .chancedOutput(IItemStack, 0-10000, 0-10000)
+// example
+// has 1% chance for a diamond + 0.5% for each overclock tier
+.chancedOutput(<minecraft:diamond>, 100, 50)
 ```
 
 This method takes a single `IItemStack` and adds it to the recipe's outputs with a chance. It counts towards the RecipeMap's total output amount. The initial output chance and chance boost must be specified. `10000` is a `100%` chance, `0` is a `0%` chance.
 
 ### Configuration Circuits
 
-```javascript
+```zs
 // circuit number to use, from 0-32
 .circuit(int)
+// example
+.circuit(10)
 ```
 
 Adds a configuration circuit to the recipe. Takes an `int` to determine the configuration number, ranging from `0-32` inclusive.
@@ -194,27 +217,35 @@ This can also be performed with a `property`, but this method is simpler and eas
 
 ### Not Consumable Item Inputs
 
-```javascript
+```zs
 // Works as .inputs(), but the item doesn't get consumed
 .notConsumable(IIngredient[])
+// examples
+.notConsumable(<ore:dustChrome>)
+.notConsumable(<ore:dustChrome>, <minecraft:clay>)
 ```
 
 This method takes as many `IItemStacks` as the RecipeMap supports. It makes the items specified not consumed when the recipe is run. It counts towards the total item input amount.
 
 ### Not Consumable Fluid Inputs
 
-```javascript
+```zs
 // Works as .fluidInputs(), but the item doesn't get consumed
 .notConsumable(ILiquidStack[])
+// examples
+.notConsumable(<liquid:aluminium> * 144)
+.notConsumable(<liquid:aluminium> * 144, <liquid:water>)
 ```
 
 This method takes as many `ILiquidStacks` as the RecipeMap supports. It makes the fluids specified not consumed when the recipe is run. It counts towards the total fluid input amount.
 
 ### Energy Usage
 
-```javascript
+```zs
 // EU per tick
 .EUt(int)
+// example
+.EUt(512)
 ```
 
 This method sets the EU usage per tick of the recipe.
@@ -222,16 +253,18 @@ This method sets the EU usage per tick of the recipe.
 
 ### Durations
 
-```javascript
+```zs
 // duration in ticks
 .duration(int)
+// example
+.duration(60)
 ```
 
 This method takes an int to determine the recipe's duration in ticks.
 
 ### Hidden Recipes
 
-```javascript
+```zs
 // set the recipe to be hidden from JEI
 .hidden()
 ```
@@ -241,7 +274,7 @@ Calling this method makes the recipe hidden in JEI. It cannot be unhidden.
 
 ### Building and Registering
 
-```javascript
+```zs
 // build and register the recipe to the RecipeMap
 .buildAndRegister()
 ```
@@ -250,7 +283,7 @@ Builds and Registers the recipe to the RecipeMap. This completes the RecipeBuild
 
 ### Printing
 
-```javascript
+```zs
 // return the string form the recipe
 .toString()
 ```
@@ -259,7 +292,7 @@ Call this method instead of `buildAndRegister()` to create the string form of th
 
 ## Example
 
-```javascript
+```zs
 import mods.gregtech.recipe.RecipeMap;
 
 // Brewing Machine
