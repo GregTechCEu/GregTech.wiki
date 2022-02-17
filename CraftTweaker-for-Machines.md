@@ -78,9 +78,7 @@ This list differs slightly from GTCE. Machines with changed names are marked wit
 | Wiremill                          | `wiremill`                    |
 
 
-Energy Generator Names:
-
-_Note that Energy Generator Recipes are handled differently than machine recipes._
+Energy Generator Recipemaps:
 
 | Generator Name                    | RecipeMap Name                |
 |-----------------------------------|-------------------------------|
@@ -405,24 +403,12 @@ Attempting to call `remove()` on a recipe that could not be found will result in
 
 # Adding and Removing Generator Recipes
 
-Generators use a special type of recipe called `FuelRecipe` and RecipeMap called `FuelRecipeMap`. They must be imported separately:
-
-```javascript
-import mods.gregtech.recipe.FuelRecipe;
-import mods.gregtech.recipe.FuelRecipeMap;
-
-// get the combustion generator fuels
-val combustion_generator = FuelRecipeMap.getByName("combustion_generator");
-
-// Creating a new recipe
-// ILiquidStack fluid, int duration (in ticks), int eut (eu per tick)
-var my_recipe = FuelRecipe.create(<fluid:water> * 250, 80, 32);
-
-// Adding the new recipe
-combustion_generator.addRecipe(my_recipe);
-
-var my_recipe_2 = FuelRecipe.create(<fluid:diesel> * 1, 15, 32);
-
-// Removing a recipe
-combustion_generator.removeRecipe(my_recipe_2);
+Adding fuels now works the same as normal recipes.\
+This example adds lava to the semi fluid generator recipe map.
+```zs
+<recipemap:semi_fluid_generator>.recipeBuilder()
+    .fluidInputs(<lliquid:lava> * 16)
+    .duration(2)
+    .EUt(32)
+    .buildAndRegister();
 ```
