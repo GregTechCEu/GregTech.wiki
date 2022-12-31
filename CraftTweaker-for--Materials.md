@@ -149,6 +149,14 @@ Set the stats for tools which are made from this Material.
 * `enchantability` - Enchantability of the tools.
 
 
+**rotorStats**: _`rotorStats(float speed, float damage, int durability)`_ 
+
+Set the stats for turbine rotors which are made from this Material. Speed and Damage are used according to a formula, and do not reflect those two user-facing properties directly.
+* `speed` - Speed of the rotor.
+* `damage` - Damage of the rotor.
+* `durability` - Durability of the rotor.
+
+
 **blastTemp**: _`blastTemp(int temp, @Optional String gasTier, @Optional int eutOverride, @Optional int durationOverride)`_ 
 
 Sets the Blast Furnace Temperature of this Material. If below 1000 Kelvin, Primitive Blast Furnace recipes will be also added. If above 1750 Kelvin, a Hot Ingot and its appropriate Vacuum Freezer recipe will be also added. If a Material with this Property has a Fluid, its temperature will be set to this if it is currently using the default Fluid temperature.
