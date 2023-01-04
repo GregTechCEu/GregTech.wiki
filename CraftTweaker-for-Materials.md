@@ -128,6 +128,10 @@ Adds a `GemProperty` to this Material, which generates all types of GregTech Gem
 * `@Optional harvestLevel` - The Harvest Level of the Material's block when mining it. If the Material also has a `ToolProperty`, this value will also be used to determine the tool's Mining Level. If this Material already had a Harvest Level defined, it will be overridden.
 * `@Optional burnTime` - The Burn Time (in ticks) of this Material as a Furnace Fuel. If not specified, the material **cannot** be used as a furnace fuel. If this Material already had a Burn Time defined, it will be overridden.
 
+**polymer**: _`polymer(@Optional int harvestLevel)`_
+
+Adds a `PolymerProperty` to this material, which determines if special lang entries should be used for its items: such as "Sheet" instead of "Plate." This requires a `FluidProperty`.
+* `@Optional harvestLevel` - The Harvest Level of the Material's block when mining it. If the Material also has a `ToolProperty`, this value will also be used to determine the tool's Mining Level. If this Material already had a Harvest Level defined, it will be overridden.
 
 **color**: _`color(int color)`_
 
@@ -243,6 +247,17 @@ Adds Fluid Pipes of this Material. Requires `IngotProperty` to be set.
 * `gasProof` - If `true`, the pipe is able to transfer fluids with the Gas state. Else, they will vaporize.
 
 
+**fluidPipeProperties**: _`fluidPipeProperties(int maxTemp, int throughput, boolean gasProof, boolean acidProof, boolean cryoProof, boolean plasmaProof)`_ 
+
+Adds Fluid Pipes of this Material. Requires `IngotProperty` to be set.
+* `maxTemp` - Sets the maximum allowed fluid temperature in the pipe. Pipes burn/vanish when fluid is too hot.
+* `throughput` - Sets the maximum flowrate through the pipes. This value multiplied by `20` is the maximum rate for the Tiny Pipe. Each subsequent pipe is further multiplied by `2` over the previous.
+* `gasProof` - If `true`, the pipe is able to transfer fluids with the Gas state. Else, they will vaporize.
+* `acidProof` - If `true`, the pipe is able to transfer fluids with the Acidic attribute. Else, they will destroy the pipe.
+* `cryoProof` - If `true`, the pipe is able to transfer fluids with the Cryogenic attribute. Else, they will vaporize.
+* `plasmaProof` - If `true`, the pipe is able to transfer fluids with the Plasma state, regardless of the fluid pipe's maximum temperature. Else, they will destroy the pipe.
+
+
 **itemPipeProperties**: _`itemPipeProperties(int priority, float stacksPerSec)`_ 
 
 Adds item pipes of this Material. Requires `IngotProperty` to be set.
@@ -279,7 +294,36 @@ var specialSteel = MaterialBuilder(32002, "special_steel") // name
 ## Changing Material Appearances.
 You may have noticed from testing the above example that the material's textures looks like the same style as many others. This is called the `MaterialIconSet`. This entire next section is dedicated to explaining this system and how to use it.
 
-Available **MaterialIconSets** are: `"NONE"`, `"METALLIC"`, `"DULL"`, `"MAGNETIC"`, `"QUARTZ"`, `"DIAMOND"`, `"EMERALD"`, `"SHINY"`, `"ROUGH"`, `"FINE"`, `"SAND"`, `"FLINT"`, `"RUBY"`,  `"LAPIS"`, `"FLUID"`, `"GAS"`, `"LIGNITE"`, `"OPAL"`, `"GLASS"`, `"WOOD"`, `"GEM_HORIZONTAL"`, `"GEM_VERTICAL"`, `"PAPER"`, `"NETHERSTAR"`, `"BRIGHT"`.
+Available **MaterialIconSets**: `"DULL"`, `"METALLIC"`, `"MAGNETIC"`, `"SHINY"`, `"BRIGHT"`, `"DIAMOND"`, `"EMERALD"`, `"GEM_HORIZONTAL"`, `"GEM_VERTICAL"`, `"ROUGH"`, `"FINE"`, `"SAND"`, `"FLINT"`, `"RUBY"`,  `"LAPIS"`, `"FLUID"`, `"GAS"`, `"LIGNITE"`, `"OPAL"`, `"GLASS"`, `"WOOD"`, `"GEM_HORIZONTAL"`, `"GEM_VERTICAL"`, `"PAPER"`, `"NETHERSTAR"`, `"BRIGHT"`.
+
+Available MaterialIconsets and existing material examples which use them.
+
+| MaterialIconset    | Example |
+| ------------------ | ------- |
+| `"DULL"`           | Aluminium |
+| `"METALLIC"`       | Steel     |
+| `"MAGNETIC"`       | Magnetic Steel |
+| `"SHINY"`          | Copper |
+| `"BRIGHT"`         | Annealed Copper |
+| `"DIAMOND"`        | Apatite |
+| `"EMERALD"`        | Cinnabar |
+| `"GEM_HORIZONTAL"` | Blue Topaz |
+| `"GEM_VERTICAL"`   | Sapphire |
+| `"RUBY"`           | Ruby |
+| `"OPAL"`           | Opal |
+| `"GLASS"`          | Glass |
+| `"NETHERSTAR"`     | Nether Star |
+| `"FINE"`           | Rock Salt |
+| `"SAND"`           | Glauconite Sand |
+| `"WOOD"`           | Wood |
+| `"ROUGH"`          | Pyrite |
+| `"FLINT"`          | Flint |
+| `"LIGNITE"`        | Coal Coke |
+| `"QUARTZ"`         | Quartzite |
+| `"CERTUS"`         | Certus Quartz |
+| `"LAPIS"`          | Lazurite |
+| `"FLUID"`          | Nitric Acid |
+| `"GAS"`            | Argon |
 
 For example, the following image shows the appearance of ores with different MaterialIconSets.
 ![](https://user-images.githubusercontent.com/18493855/143435701-058dcfea-ea35-4976-a7ba-7901fa791e36.png)
