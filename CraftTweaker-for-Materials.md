@@ -294,9 +294,7 @@ var specialSteel = MaterialBuilder(32002, "special_steel") // name
 ## Changing Material Appearances.
 You may have noticed from testing the above example that the material's textures looks like the same style as many others. This is called the `MaterialIconSet`. This entire next section is dedicated to explaining this system and how to use it.
 
-Available **MaterialIconSets**: `"DULL"`, `"METALLIC"`, `"MAGNETIC"`, `"SHINY"`, `"BRIGHT"`, `"DIAMOND"`, `"EMERALD"`, `"GEM_HORIZONTAL"`, `"GEM_VERTICAL"`, `"ROUGH"`, `"FINE"`, `"SAND"`, `"FLINT"`, `"RUBY"`,  `"LAPIS"`, `"FLUID"`, `"GAS"`, `"LIGNITE"`, `"OPAL"`, `"GLASS"`, `"WOOD"`, `"GEM_HORIZONTAL"`, `"GEM_VERTICAL"`, `"PAPER"`, `"NETHERSTAR"`, `"BRIGHT"`.
-
-Available MaterialIconsets and existing material examples which use them.
+Available **MaterialIconsets** and existing material examples which use them.
 
 | MaterialIconset    | Example |
 | ------------------ | ------- |
