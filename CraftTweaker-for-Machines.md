@@ -406,7 +406,7 @@ Adding fuels now works the same as normal recipes.\
 This example adds lava to the semi fluid generator recipe map.
 ```zs
 <recipemap:semi_fluid_generator>.recipeBuilder()
-    .fluidInputs(<lliquid:lava> * 16)
+    .fluidInputs(<liquid:lava> * 16)
     .duration(2)
     .EUt(32)
     .buildAndRegister();
