@@ -144,12 +144,13 @@ Set the Color of this Material. Defaults to 0xFFFFFF unless `colorAverage()` is 
 The Material's Color will be a weighted average of all of the Components' colors in the Material.
 
 
-**toolStats**: _`toolStats(float speed, float damage, int durability, int enchantability)`_ 
+**toolStats**: _`toolStats(float speed, float damage, int durability, int harvestLevel, @Optional int enchantability)`_ 
 
 Set the stats for tools which are made from this Material.
 * `speed` - Mining Speed of the tools.
 * `damage` - Attack Damage dealt by the tools.
 * `durability` - Durability of the tools.
+* `harvestLevel` - Harvest Level of the tools.
 * `enchantability` - Enchantability of the tools.
 
 
