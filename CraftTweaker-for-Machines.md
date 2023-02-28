@@ -319,17 +319,10 @@ Available Properties:
 
 | Name        | Description                                                                                             |
 | ----------- | --------------------------------------------------------------------------------------------------------|
-| circuit     | Integrated Circuit-configurable machines. Configuration of circuit.                                     |
 | dimension   | Gas Collector. The dimension ID for the Gas Collector to collect from. Use once per dimension to allow. |
 | eu_to_start | Fusion Reactor. The starting EU cost to start Fusion.                                                   |
 | explosives  | Implosion Compressor, amount of explosives or the explosive item                                        |
 | temperature | Blast Furnace. Minimum temperature requirement.                                                         |
-
-Configuration Circuits:
-```javascript
-// Add a configuration circuit to the recipe of the specified configuration number. It must be from 0 to 32 inclusive.
-.property("circuit", int number)
-```
 
 Blast Furnace Temperature:
 ```javascript
