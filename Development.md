@@ -50,7 +50,7 @@ A server can be run with the following as well:
 ```gradle
 ./gradlew runServer
 ```
-The first time the server is run, a `eula.txt` will be generated in the `run/` folder. This eula must be accepted, and then the server run again in order to work. You can additionally connect to the server locally using a second game instance created by `runClient`, and using `localhost` as an IP address.
+The first time the server is run, a `eula.txt` will be generated in the `run/` folder. This eula must be accepted, and then the server run again in order to work. You can additionally connect to the server locally using a second game instance created by `runClient`, and using `localhost:25565` as an IP address and port.
 
 # Development Troubleshooting
 
