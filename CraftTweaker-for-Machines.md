@@ -393,6 +393,14 @@ You can also omit the `remove()` call, which would then return a Recipe. Note th
 
 Attempting to call `remove()` on a recipe that could not be found will result in a `NullPointerException`. Usually script errors related to recipe removals are because the target recipe could not be found.
 
+You can also clear a recipemap entirely. For example:
+
+```javascript
+import mods.gregtech.recipe.helpers;
+
+helpers.clear(<recipemap:assembler>);
+```
+
 # Adding and Removing Generator Recipes
 
 Adding fuels now works the same as normal recipes.\
