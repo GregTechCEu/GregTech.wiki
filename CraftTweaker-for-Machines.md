@@ -21,71 +21,71 @@ It is often convenient to store these RecipeMaps as `static` or `global` variabl
 
 # GregTech CEu RecipeMap List
 
-This list differs slightly from GTCE. Machines with changed names are marked with an asterisk and are in bold.
+This list differs slightly from GTCE. Machines with changed names are marked with an asterisk and are in bold. Machines also no longer have minimum requirements, so you do not need to use a certain amount of inputs or outputs of any type.
 
-| Machine Name                      | RecipeMap Name                | Inputs | Outputs | Fluid inputs | Fluid Outputs |
-|-----------------------------------|-------------------------------|--------|---------|--------------|---------------|
-| Alloy Smelter                     | `alloy_smelter`               | 1 - 2  | 1       | 0            | 0             |
-| Arc Furnace                       | `arc_furnace`                 | 1      | 1 - 4   | 1            | 0 - 1         |
-| Assembling Machine                | `assembler`                   | 1 - 9  | 1       | 0 - 1        | 0             |
-| Assembly Line                     | `assembly_line`               | 4 - 16 | 1       | 0 - 4        | 0             |
-| Autoclave                         | `autoclave`                   | 1 - 2  | 1 - 2   | 1            | 0 - 1         |
-| ***Bending Machine**              | `bender`                      | 2      | 1       | 0            | 0             |
-| ***Brewing Machine**              | `brewery`                     | 1      | 0       | 1            | 1             |
-| Canning Machine                   | `canner`                      | 1 - 2  | 1 - 2   | 0 - 1        | 0 - 1         |
-| Centrifuge                        | `centrifuge`                  | 0 - 2  | 0 - 6   | 0 - 1        | 0 - 6         |
-| Chemical Bath                     | `chemical_bath`               | 1      | 1 - 6   | 1            | 0 - 1         |
-| Chemical Reactor                  | `chemical_reactor`            | 0 - 2  | 0 - 2   | 0 - 3        | 0 - 2         |
-| Circuit Assembler                 | `circuit_assembler`           | 1 - 6  | 1       | 0 - 1        | 0             |
-| ***Coke Oven**                    | `coke_oven`                   | 1      | 0 - 1   | 0            | 0 - 1         |
-| Compressor                        | `compressor`                  | 1      | 1       | 0            | 0             |
-| Cracking Unit                     | `cracker`                     | 0 - 1  | 0       | 2            | 1 - 2         |
-| ***Cutting Machine**              | `cutter`                      | 1      | 1 - 2   | 0 - 1        | 0             |
-| Distillation Tower                | `distillation_tower`          | 0      | 0 - 1   | 1            | 1 - 12        | 
-| Distillery                        | `distillery`                  | 1      | 0 - 1   | 1            | 1             |
-| ***Electric Blast Furnace**       | `electric_blast_furnace`      | 1 - 3  | 1 - 3   | 0 - 1        | 0 - 1         |
-| ***Electric Furnace**             | `electric_furnace`            | 1      | 1       | 0            | 0             |
-| Electrolyzer                      | `electrolyzer`                | 0 - 2  | 0 - 6   | 0 - 1        | 0 - 6         |
-| Electromagnetic Separator         | `electromagnetic_separator`   | 1      | 1 - 3   |              |               |
-| Extractor                         | `extractor`                   | 0 - 1  | 0 - 1   | 0            | 0 - 1         |
-| Extruder                          | `extruder`                    | 2      | 1       | 0            | 0             |
-| Fermenter                         | `fermenter`                   | 0 - 1  | 0 - 1   | 1            | 1             |
-| Fluid Heater                      | `fluid_heater`                | 1      | 0       | 1            | 1             |
-| Fluid Solidifier                  | `fluid_solidifier`            | 1      | 1       | 1            | 0             |
-| Forge Hammer                      | `forge_hammer`                | 1      | 1       | 0            | 0             |
-| Forming Press                     | `forming_press`               | 2 - 6  | 1       | 0            | 0             |
-| Fusion Reactor                    | `fusion_reactor`              | 0      | 0       | 2            | 1             |
-| Gas Collector                     | `gas_collector`               | 1      | 0       | 0            | 1             |
-| Implosion Compressor              | `implosion_compressor`        | 2 - 3  | 1 - 2   | 0            | 0             |
-| Large Chemical Reactor            | `large_chemical_reactor`      | 0 - 3  | 0 - 3   | 0 - 5        | 0 - 4         |
-| Laser Engraver                    | `laser_engraver`              | 2      | 1       | 0            | 0             |
-| Lathe                             | `lathe`                       | 1      | 1 - 2   | 0            | 0             |
-| Macerator                         | `macerator`                   | 1      | 1 - 4   | 0            | 0             |
-| Mass Fabricator                   | `mass_fabricator`             | 0 - 1  | 0       | 0 - 1        | 1 - 2         |
-| Mixer                             | `mixer`                       | 0 - 6  | 0 - 1   | 0 - 2        | 0 - 1         |
-| Ore Washing Plant                 | `ore_washer`                  | 1 - 2  | 1 - 3   | 0 - 1        | 0             |
-| Packager                          | `packer`                      | 1 - 2  | 1 - 2   | 0            | 0             |
-| Polarizer                         | `polarizer`                   | 1      | 1       | 0            | 0             |
-| ***Primitive Blast Furnace**      | `primitive_blast_furnace`     | 2 - 3  | 1 - 3   | 0            | 0             |
-| ***Pyrolyse Oven**                | `pyrolyse_oven`               | 2      | 0 - 1   | 0 - 1        | 1             |
-| Replicator                        | `replicator`                  | 1      | 0 - 1   | 1 - 2        | 0 - 1         |
-| Rock Breaker                      | `rock_breaker`                | 1      | 1 - 4   | 0            | 0             |
-| Scanner                           | `scanner`                     | 0 - 2  | 1       | 0 - 1        | 0             |
-| Sifting Machine                   | `sifter`                      | 1      | 0 - 6   | 0            | 0             |
-| Thermal Centrifuge                | `thermal_centrifuge`          | 1      | 1 - 3   | 0            | 0             |
-| Vacuum Freezer                    | `vacuum_freezer`              | 0 - 1  | 0 - 1   | 0 - 1        | 0 - 1         |
-| Wiremill                          | `wiremill`                    | 1      | 1       | 0            | 0             |
+| Machine Name                      | RecipeMap Name                | Item Inputs | Item Outputs | Fluid inputs | Fluid Outputs |
+|-----------------------------------|-------------------------------|-------------|--------------|--------------|---------------|
+| Alloy Smelter                     | `alloy_smelter`               | 2           | 1            | 0            | 0             |
+| Arc Furnace                       | `arc_furnace`                 | 1           | 4            | 1            | 1             |
+| Assembling Machine                | `assembler`                   | 9           | 1            | 1            | 0             |
+| Assembly Line                     | `assembly_line`               | 16          | 1            | 4            | 0             |
+| Autoclave                         | `autoclave`                   | 2           | 2            | 1            | 1             |
+| ***Bending Machine**              | `bender`                      | 2           | 1            | 0            | 0             |
+| ***Brewing Machine**              | `brewery`                     | 1           | 0            | 1            | 1             |
+| Canning Machine                   | `canner`                      | 2           | 2            | 1            | 1             |
+| Centrifuge                        | `centrifuge`                  | 2           | 6            | 1            | 6             |
+| Chemical Bath                     | `chemical_bath`               | 1           | 6            | 1            | 1             |
+| Chemical Reactor                  | `chemical_reactor`            | 2           | 2            | 3            | 2             |
+| Circuit Assembler                 | `circuit_assembler`           | 6           | 1            | 1            | 0             |
+| ***Coke Oven**                    | `coke_oven`                   | 1           | 1            | 0            | 1             |
+| Compressor                        | `compressor`                  | 1           | 1            | 0            | 0             |
+| Cracking Unit                     | `cracker`                     | 1           | 0            | 2            | 2             |
+| ***Cutting Machine**              | `cutter`                      | 1           | 2            | 1            | 0             |
+| Distillation Tower                | `distillation_tower`          | 0           | 1            | 1            | 12            | 
+| Distillery                        | `distillery`                  | 1           | 1            | 1            | 1             |
+| ***Electric Blast Furnace**       | `electric_blast_furnace`      | 3           | 3            | 1            | 1             |
+| ***Electric Furnace**             | `electric_furnace`            | 1           | 1            | 0            | 0             |
+| Electrolyzer                      | `electrolyzer`                | 2           | 6            | 1            | 6             |
+| Electromagnetic Separator         | `electromagnetic_separator`   | 1           | 3            | 0            |               |
+| Extractor                         | `extractor`                   | 1           | 1            | 0            | 1             |
+| Extruder                          | `extruder`                    | 2           | 1            | 0            | 0             |
+| Fermenter                         | `fermenter`                   | 1           | 1            | 1            | 1             |
+| Fluid Heater                      | `fluid_heater`                | 1           | 0            | 1            | 1             |
+| Fluid Solidifier                  | `fluid_solidifier`            | 1           | 1            | 1            | 0             |
+| Forge Hammer                      | `forge_hammer`                | 1           | 1            | 0            | 0             |
+| Forming Press                     | `forming_press`               | 6           | 1            | 0            | 0             |
+| Fusion Reactor                    | `fusion_reactor`              | 0           | 0            | 2            | 1             |
+| Gas Collector                     | `gas_collector`               | 1           | 0            | 0            | 1             |
+| Implosion Compressor              | `implosion_compressor`        | 3           | 2            | 0            | 0             |
+| Large Chemical Reactor            | `large_chemical_reactor`      | 3           | 3            | 5            | 4             |
+| Laser Engraver                    | `laser_engraver`              | 2           | 1            | 0            | 0             |
+| Lathe                             | `lathe`                       | 1           | 2            | 0            | 0             |
+| Macerator                         | `macerator`                   | 1           | 4            | 0            | 0             |
+| Mass Fabricator                   | `mass_fabricator`             | 1           | 0            | 1            | 2             |
+| Mixer                             | `mixer`                       | 6           | 1            | 2            | 1             |
+| Ore Washing Plant                 | `ore_washer`                  | 2           | 3            | 1            | 0             |
+| Packager                          | `packer`                      | 2           | 2            | 0            | 0             |
+| Polarizer                         | `polarizer`                   | 1           | 1            | 0            | 0             |
+| ***Primitive Blast Furnace**      | `primitive_blast_furnace`     | 3           | 3            | 0            | 0             |
+| ***Pyrolyse Oven**                | `pyrolyse_oven`               | 2           | 1            | 1            | 1             |
+| Replicator                        | `replicator`                  | 1           | 1            | 2            | 1             |
+| Rock Breaker                      | `rock_breaker`                | 1           | 4            | 0            | 0             |
+| Scanner                           | `scanner`                     | 2           | 1            | 1            | 0             |
+| Sifting Machine                   | `sifter`                      | 1           | 6            | 0            | 0             |
+| Thermal Centrifuge                | `thermal_centrifuge`          | 1           | 3            | 0            | 0             |
+| Vacuum Freezer                    | `vacuum_freezer`              | 1           | 1            | 1            | 1             |
+| Wiremill                          | `wiremill`                    | 2           | 1            | 0            | 0             |
 
 
 Energy Generator Recipemaps:
 
-| Generator Name                    | RecipeMap Name                | Inputs | Outputs | Fluid inputs | Fluid Outputs |
-|-----------------------------------|-------------------------------|--------|---------|--------------|---------------|
-| Combustion Generator              | `combustion_generator`        | 0      | 0       | 1            | 0             |
-| Gas Turbine                       | `gas_turbine`                 | 0      | 0       | 1            | 0             |
-| Plasma Generator                  | `plasma_generator`            | 0      | 0       | 1            | 0 - 1         |
-| Semi Fluid Generator              | `semi_fluid_generator`        | 0      | 0       | 1            | 0             |
-| Steam Turbine                     | `steam_turbine`               | 0      | 0       | 1            | 0 - 1         |
+| Generator Name                    | RecipeMap Name                | Item Inputs | Item Outputs | Fluid inputs | Fluid Outputs |
+|-----------------------------------|-------------------------------|-------------|--------------|--------------|---------------|
+| Combustion Generator              | `combustion_generator`        | 0           | 0            | 1            | 0             |
+| Gas Turbine                       | `gas_turbine`                 | 0           | 0            | 1            | 0             |
+| Plasma Generator                  | `plasma_generator`            | 0           | 0            | 1            | 1             |
+| Semi Fluid Generator              | `semi_fluid_generator`        | 0           | 0            | 1            | 0             |
+| Steam Turbine                     | `steam_turbine`               | 0           | 0            | 1            | 1             |
 
 
 ## New Machines to CEu:
