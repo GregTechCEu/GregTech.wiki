@@ -304,6 +304,14 @@ brewer.recipeBuilder()
     .buildAndRegister();
 ```
 
+## Item Input NBT
+
+Item inputs with NBT have special behavior. By default, an input with no NBT tag will only accept items with no NBT tag on them.
+
+Inputs with an NBT tag will only accept items that have all of the tags on the input, but will also accept items that have extra tags on top of the requirements.
+
+Inputs with an empty NBT tag will accept any matching item regardless of NBT.
+
 # Recipe Properties
 
 Recipe Properties are additional attributes some recipes have, which allow you to specify additional values.
