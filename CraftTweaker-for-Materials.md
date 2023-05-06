@@ -435,8 +435,6 @@ Available MaterialFlags for Materials with `IngotProperty`:
 * `"no_working"`: Add if it cannot be worked by any means other than smashing or smelting. This is used for coated Materials.
 * `"no_smashing"`: Add to material if it cannot be used for regular Metal working techniques since it is not possible to bend it.
 * `"no_smelting"`: Add to material if it's impossible to smelt it.
-* `"blast_furnace_calcite_double"`: Add this to your Material if you want to have its Ore Calcite heated in a Blast Furnace for 2x output.
-* `"blast_furnace_calcite_triple"`: Add this to your Material if you want to have its Ore Calcite heated in a Blast Furnace for 3x output.
 * `"generate_foil"`: Generate a foil for this material. Requires `"generate_plate"`.
 * `"generate_bolt_screw"`: Generate a bolt and screw for this material. Requires `"generate_rod"`.
 * `"generate_ring"`: Generate a ring for this material. Requires `"generate_rod"`.
@@ -446,7 +444,7 @@ Available MaterialFlags for Materials with `IngotProperty`:
 * `"generate_fine_wire"`: Generate a fine wire for this material. Requires `"generate_foil"`.
 * `"generate_rotor"`: Generate a rotor for this material. Requires `"generate_bolt_screw"`, `"generate_ring"`, and `"generate_plate"`.
 * `"generate_dense"`: Generate a dense plate for this material. Requires `"generate_plate"`.
-* `"generate_round"`: Generate a dense plate for this material.
+* `"generate_round"`: Generate a round for this material.
 
 
 Available MaterialFlags for Materials with `GemProperty`:
